@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade</title>
+  <meta name="description" content="Small games, one account.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/dash.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/launcher.css">
+  <noscript><style>.fallback{display:block!important}</style></noscript>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Arcade</h1>
+      <p id="tagline">Small games, one account.</p>
+    </header>
+    <input id="filter" type="search" placeholder="Search games" aria-label="Search games" hidden>
+    <ul id="games" class="games" aria-live="polite"></ul>
+    <p id="empty" class="note" hidden>No games match.</p>
+    <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
+    <footer>Sign in once in any game and your username and friends follow you to the rest.</footer>
+  </main>
+  <script type="module" src="assets/launcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "title": "Arcade",
+  "tagline": "Small games, one account.",
+  "games": [
+    {
+      "id": "dash",
+      "name": "Dash",
+      "tagline": "Run. Jump. Slide. Don't stop.",
+      "description": "A fast endless runner. Side view or third person, with coins, characters, hats and worlds to unlock.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Dash/",
+      "accent": "#10b981",
+      "dark": "#0b1512",
+      "icon": "icons/dash.svg",
+      "tags": ["runner", "3D"]
+    },
+    {
+      "id": "flit",
+      "name": "Flit",
+      "tagline": "One tap. Mind the gaps.",
+      "description": "A one-tap flapper. Slip through the pillars, unlock birds, hats and worlds, and climb the leaderboard.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Flit/",
+      "accent": "#f97316",
+      "dark": "#1a0f14",
+      "icon": "icons/flit.svg",
+      "tags": ["one-tap"]
+    }
+  ]
+}
