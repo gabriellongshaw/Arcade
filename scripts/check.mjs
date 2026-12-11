@@ -2,14 +2,25 @@ import { existsSync, readFileSync } from 'node:fs';
 const data = JSON.parse(readFileSync('games.json', 'utf8'));
 const problems = [];
 const seen = new Set();
+const hex = /^#[0-9a-f]{6}$/i;
+const SCENES = ['runner', 'flapper'];
 for (const g of data.games) {
   if (!/^[a-z][a-z0-9]*$/.test(g.id || '')) problems.push(`bad id "${g.id}"`);
   if (seen.has(g.id)) problems.push(`duplicate id "${g.id}"`);
   seen.add(g.id);
   for (const key of ['name', 'tagline', 'url', 'icon', 'accent']) if (!g[key]) problems.push(`${g.id}: missing ${key}`);
   if (g.url && !/^https:\/\//.test(g.url)) problems.push(`${g.id}: url must be https`);
-  if (g.accent && !/^#[0-9a-f]{6}$/i.test(g.accent)) problems.push(`${g.id}: accent must be #rrggbb`);
+  for (const key of ['accent', 'strong', 'light', 'dark']) if (g[key] && !hex.test(g[key])) problems.push(`${g.id}: ${key} must be #rrggbb`);
+  if (g.scene && !SCENES.includes(g.scene)) problems.push(`${g.id}: scene "${g.scene}" is not one of ${SCENES.join(', ')} (leave it out for the generic scene)`);
   if (g.icon && !existsSync(g.icon)) problems.push(`${g.id}: icon ${g.icon} not found`);
+}
+
+for (const file of ['404.html', 'assets/css/fonts.css', 'assets/css/components/buttons.css', 'assets/fonts/ProductSans-Regular.ttf']) {
+  if (!existsSync(file)) problems.push(`${file} is missing. Run npm run platform to fetch it.`);
+}
+if (existsSync('platform.registry.json')) {
+  const registry = JSON.parse(readFileSync('platform.registry.json', 'utf8'));
+  for (const game of registry.games) if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
 }
 console.log(problems.length ? problems.join('\n') : `games.json ok (${data.games.length} games)`);
 process.exit(problems.length ? 1 : 0);

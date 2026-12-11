@@ -1,0 +1,7 @@
+{
+  "kind": "site",
+  "id": "arcade",
+  "name": "Arcade",
+  "source": "https://github.com/gabriellongshaw/arcade-platform.git",
+  "ref": "latest"
+}

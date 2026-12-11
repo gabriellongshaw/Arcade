@@ -2,18 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arcade</title>
   <meta name="description" content="Small games, one account.">
-  <meta name="theme-color" content="#0f1115">
+  <meta name="theme-color" content="#eaf6f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1412" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/dash.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/components/buttons.css">
   <link rel="stylesheet" href="assets/launcher.css">
   <noscript><style>.fallback{display:block!important}</style></noscript>
 </head>
 <body>
+  <div class="sky" aria-hidden="true">
+    <span class="orb"></span>
+    <span class="cloud one"></span>
+    <span class="cloud two"></span>
+    <span class="cloud three"></span>
+  </div>
   <main>
     <header>
+      <p class="chips">
+        <span id="count">Games</span>
+        <span>One account</span>
+      </p>
       <h1 id="title">Arcade</h1>
       <p id="tagline">Small games, one account.</p>
     </header>
@@ -21,8 +35,15 @@
     <ul id="games" class="games" aria-live="polite"></ul>
     <p id="empty" class="note" hidden>No games match.</p>
     <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
-    <footer>Sign in once in any game and your username and friends follow you to the rest.</footer>
+    <svg class="skyline" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path class="back" d="M0 200V55H55V114H129V53H192V50H262V122H339V129H417V97H487V101H562V70H614V60H688V80H758V111H838V111H892V81H965V129H1052V122H1134V55H1184V92H1200V200z"/>
+      <path class="front" d="M0 200V115H78V116H163V121H272V142H351V116H433V158H520V119H581V140H663V131H753V159H853V142H909V161H978V136H1033V114H1134V130H1200V200z"/>
+    </svg>
   </main>
+  <footer class="ground">
+    <div class="road" aria-hidden="true"></div>
+    <p>Sign in once in any game and your username and friends follow you to the rest.</p>
+  </footer>
   <script type="module" src="assets/launcher.js"></script>
 </body>
 </html>

@@ -1,1 +1,14 @@
-{ "name": "arcade-launcher", "private": true, "type": "module", "scripts": { "start": "node scripts/serve.mjs", "test": "node scripts/check.mjs" } }
+{
+  "name": "arcade-launcher",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "prestart": "node scripts/platform.mjs --if-missing",
+    "start": "node scripts/serve.mjs",
+    "pretest": "node scripts/platform.mjs --if-missing",
+    "test": "node scripts/check.mjs",
+    "build": "node scripts/platform.mjs --deploy && node scripts/check.mjs",
+    "platform": "node scripts/platform.mjs"
+  }
+}
