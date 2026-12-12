@@ -1,5 +1,5 @@
 {
-  "name": "arcade-launcher",
+  "name": "arcade",
   "private": true,
   "type": "module",
   "engines": { "node": "22.x" },

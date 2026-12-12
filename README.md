@@ -1,8 +1,10 @@
-# Arcade launcher
+# Arcade
 
-The front page for the games: a static site that lists everything in `games.json`. Each game stays its own site; the launcher has no account code.
+The front page for the games: a static site that lists everything in `games.json`. Each game stays its own site; this site has no account code.
 
-It looks like the games: Product Sans, the same pill buttons, a sky that follows the light or dark theme, a road along the bottom, and a card per game painted in that game's colours with a small animated scene.
+It looks like the games: Product Sans, the same pill buttons, a sky, city skyline and glowing ground line taken from the games' Skyline world that follow the light or dark theme, and a card per game painted in that game's own palette: Dash shows its view picker (Classic and Third person), Flit shows its pillars and bird.
+
+`/profile/` and `/settings/` are pages for the whole arcade. Accounts, stats, sound, graphics and controls live in each game, so these pages list every game in `games.json` and link to that game's own profile, friends and settings pages.
 
 ```
 npm start      # http://localhost:5170/
@@ -22,7 +24,7 @@ Like the games, the launcher does not commit shared files. `npm run build` (run 
 
 ## Adding a game
 
-Either run `node tools/new-game.mjs ... --launcher ../arcade-launcher` from the platform repo (it adds the entry for you), or by hand:
+Either run `node tools/new-game.mjs ... --launcher ../arcade` from the platform repo (it adds the entry for you), or by hand:
 
 1. Put an icon at `icons/<id>.svg` (or a PNG).
 2. Add an entry to `games.json`:
@@ -34,7 +36,16 @@ Either run `node tools/new-game.mjs ... --launcher ../arcade-launcher` from the 
   "icon": "icons/orbit.svg", "tags": ["puzzle"], "scene": "runner" }
 ```
 
-`accent` is the game's main colour, `strong` a darker shade that passes contrast on white (used for buttons and the tagline), `light` the page tint and `dark` the dark-theme background (all match the game's `variables.css`). `scene` is optional: `runner` or `flapper` reuse a drawn scene, anything else gets a generic one in the game's colours. New scenes go in `assets/scenes.js`.
+`accent` is the game's main colour, `strong` a darker shade that passes contrast on white (used for buttons and the tagline), `light` the page tint and `dark` the dark-theme background (all match the game's `variables.css`). `about` is optional: an https link to a page about the game (here, its page on gabriellongshaw.co.uk). It adds an About button beside Play.
+
+`account` is `true` for games that have accounts, profiles and settings pages. The Profile and Settings pages only list those games.
+
+`scene` is optional: `runner` or `flapper` reuse a drawn scene, `drop` draws a Connect Four style board and `flip` an Othello style one, and anything else gets a generic scene in the game's colours. New scenes go in `assets/scenes.js`.
+
+Two more optional fields make the preview look like the game:
+
+- `world`: the colours from the game's default world and `variables.css` (`skyTop`, `skyBottom`, `far`, `mid`, `ground`, `line`, `hero`, `heroDark`, `hazard`, `hazardDark`, `hazardLight`, `visor`, `scarf`, and for the board scenes `board`, `edge`, `cell`, `cellAlt`, `piece1`, `piece2`), plus a `night` object that overrides any of them for the dark theme. Leave it out and the preview is tinted from `accent`.
+- `modes`: up to two `{ "name", "desc", "view": "side" | "behind" }` entries. When present the card shows the game's mode picker (the first mode highlighted, then the second, as if choosing) instead of a single scene.
 
 3. `npm test`, commit, deploy. A search box appears once there are more than six games.
 
