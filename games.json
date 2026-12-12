@@ -1,6 +1,6 @@
 {
   "title": "Arcade",
-  "tagline": "Small games, one account.",
+  "tagline": "Small games, all in one place.",
   "games": [
     {
       "id": "dash",
@@ -17,7 +17,50 @@
       ],
       "strong": "#047857",
       "light": "#f3faf6",
-      "scene": "runner"
+      "scene": "runner",
+      "world": {
+        "skyTop": "#c4f0da",
+        "skyBottom": "#f3faf6",
+        "far": "#c3ead6",
+        "mid": "#9ddcbe",
+        "ground": "#14231c",
+        "line": "#34d399",
+        "hero": "#10b981",
+        "heroDark": "#047857",
+        "hazard": "#f43f5e",
+        "hazardDark": "#be123c",
+        "hazardLight": "#fda4af",
+        "visor": "#10261b",
+        "scarf": "#fbbf24",
+        "night": {
+          "skyTop": "#0b1512",
+          "skyBottom": "#17382b",
+          "far": "#12281f",
+          "mid": "#1a3b2d",
+          "ground": "#050c09",
+          "line": "#1bb37a",
+          "hero": "#34d399",
+          "heroDark": "#10b981",
+          "hazard": "#fb7185",
+          "hazardDark": "#e11d48",
+          "hazardLight": "#fecdd3",
+          "visor": "#0b1512"
+        }
+      },
+      "modes": [
+        {
+          "name": "Classic",
+          "desc": "Side view. Jump and slide.",
+          "view": "side"
+        },
+        {
+          "name": "Third person",
+          "desc": "Behind the runner. Switch lanes.",
+          "view": "behind"
+        }
+      ],
+      "about": "https://www.gabriellongshaw.co.uk/project/Dash/",
+      "account": true
     },
     {
       "id": "flit",
@@ -33,7 +76,102 @@
       ],
       "strong": "#c2410c",
       "light": "#fff6ee",
-      "scene": "flapper"
+      "scene": "flapper",
+      "world": {
+        "skyTop": "#ffcfa3",
+        "skyBottom": "#fff6ee",
+        "far": "#ffd9b8",
+        "mid": "#f8b48a",
+        "ground": "#2a1410",
+        "line": "#fb923c",
+        "hero": "#ff7a59",
+        "heroDark": "#d9482b",
+        "hazard": "#8b5cf6",
+        "hazardDark": "#5b34c9",
+        "hazardLight": "#c4b5fd",
+        "visor": "#2a1410",
+        "scarf": "#fde047",
+        "night": {
+          "skyTop": "#1a0f14",
+          "skyBottom": "#4a2133",
+          "far": "#2a1520",
+          "mid": "#3a1d2b",
+          "ground": "#0f070a",
+          "line": "#f26a2e",
+          "hero": "#ff8a6a",
+          "heroDark": "#f0583a",
+          "hazard": "#a78bfa",
+          "hazardDark": "#7c4dff",
+          "hazardLight": "#ddd6fe",
+          "visor": "#1a0f14"
+        }
+      },
+      "about": "https://www.gabriellongshaw.co.uk/project/Flit/",
+      "account": true
+    },
+    {
+      "id": "connectfour",
+      "name": "Connect Four",
+      "tagline": "Drop four in a row.",
+      "description": "The classic drop game. Play on one device, online with a room code, or against a bot from easy to impossible.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/connectfour/",
+      "about": "https://www.gabriellongshaw.co.uk/project/connectfour/",
+      "icon": "icons/connectfour.svg",
+      "accent": "#1a8cff",
+      "strong": "#0b5fcc",
+      "light": "#f9f9f9",
+      "dark": "#101010",
+      "scene": "drop",
+      "tags": [
+        "board",
+        "2 players"
+      ],
+      "world": {
+        "board": "#ffffff",
+        "edge": "#e0e0e0",
+        "cell": "#dce8f0",
+        "cellAlt": "#dce8f0",
+        "piece1": "#f55a5a",
+        "piece2": "#f1c40f",
+        "night": {
+          "board": "#1a1a1a",
+          "edge": "#333333",
+          "cell": "#3c3c3c",
+          "cellAlt": "#3c3c3c"
+        }
+      }
+    },
+    {
+      "id": "othello",
+      "name": "Othello",
+      "tagline": "Flank, flip, finish with more.",
+      "description": "Place discs to flip your opponent's. Play on one device, online with a room code, or against a bot from easy to impossible.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Othello/",
+      "about": "https://www.gabriellongshaw.co.uk/project/Othello/",
+      "icon": "icons/othello.svg",
+      "accent": "#10b981",
+      "strong": "#047857",
+      "light": "#f3faf6",
+      "dark": "#0b1512",
+      "scene": "flip",
+      "tags": [
+        "board",
+        "2 players"
+      ],
+      "world": {
+        "board": "#22c783",
+        "edge": "#ffffff",
+        "cell": "#2fd08f",
+        "cellAlt": "#29c585",
+        "piece1": "#1c2230",
+        "piece2": "#ffffff",
+        "night": {
+          "board": "#14a36b",
+          "edge": "#1d3b2e",
+          "cell": "#1bb37a",
+          "cellAlt": "#17a872"
+        }
+      }
     }
   ]
 }
