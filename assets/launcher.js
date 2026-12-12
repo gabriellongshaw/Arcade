@@ -1,4 +1,3 @@
-import { scene, isBoard } from './scenes.js';
 import { ARROW, el, applyTheme, loadGames } from './common.js';
 
 const list = document.getElementById('games');
@@ -10,10 +9,18 @@ function card(game, index) {
   const article = el('article', { className: 'card' });
   applyTheme(article, game);
 
-  const hasModes = Array.isArray(game.modes) && game.modes.length > 0;
-  const stage = el('a', { className: hasModes ? 'stage has-modes' : isBoard(game.scene) ? 'stage board' : 'stage', href: game.url, tabIndex: -1 });
+  const stage = el('a', { className: 'stage', href: game.url, tabIndex: -1 });
   stage.setAttribute('aria-hidden', 'true');
-  stage.innerHTML = scene(game.scene, game);
+  const preview = game.preview;
+  if (preview && preview.light) {
+    const picture = el('picture');
+    if (preview.dark) picture.append(el('source', { media: '(prefers-color-scheme: dark)', srcset: preview.dark }));
+    picture.append(el('img', { src: preview.light, alt: '', width: 800, height: 380, loading: index ? 'lazy' : 'eager' }));
+    stage.append(picture);
+  } else {
+    stage.classList.add('empty');
+    stage.append(el('img', { src: game.icon, alt: '', width: 84, height: 84 }));
+  }
 
   const icon = el('img', { className: 'icon', src: game.icon, alt: '', width: 48, height: 48, loading: 'lazy' });
   const play = el('a', { className: 'button play', href: game.url }, `Play ${game.name}`);

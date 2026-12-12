@@ -8,22 +8,6 @@ export const el = (tag, props = {}, ...kids) => {
   return node;
 };
 
-const WORLD_KEYS = ['skyTop', 'skyBottom', 'far', 'mid', 'ground', 'line', 'hero', 'heroDark', 'hazard', 'hazardDark', 'hazardLight', 'visor', 'scarf', 'board', 'edge', 'cell', 'cellAlt', 'piece1', 'piece2'];
-const kebab = key => key.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
-
-function worldVars(world) {
-  const vars = {};
-  if (!world || typeof world !== 'object') return vars;
-  const night = world.night && typeof world.night === 'object' ? world.night : {};
-  for (const key of WORLD_KEYS) {
-    const day = COLOR.test(world[key]) ? world[key] : null;
-    const dark = COLOR.test(night[key]) ? night[key] : day;
-    if (day) vars[`--d-${kebab(key)}`] = day;
-    if (dark) vars[`--n-${kebab(key)}`] = dark;
-  }
-  return vars;
-}
-
 export function theme(game) {
   const accent = COLOR.test(game.accent) ? game.accent : '#10b981';
   const pick = (value, fallback) => (COLOR.test(value) ? value : fallback);
@@ -31,8 +15,7 @@ export function theme(game) {
     '--accent': accent,
     '--strong': pick(game.strong, accent),
     '--light': pick(game.light, `color-mix(in srgb, ${accent} 8%, white)`),
-    '--dark': pick(game.dark, '#12161a'),
-    ...worldVars(game.world)
+    '--dark': pick(game.dark, '#12161a')
   };
 }
 
