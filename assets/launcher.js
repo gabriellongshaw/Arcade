@@ -1,53 +1,38 @@
-import { scene } from './scenes.js';
+import { scene, isBoard } from './scenes.js';
+import { ARROW, el, applyTheme, loadGames } from './common.js';
 
 const list = document.getElementById('games');
 const filter = document.getElementById('filter');
 const empty = document.getElementById('empty');
 const count = document.getElementById('count');
 
-const el = (tag, props = {}, ...kids) => {
-  const node = Object.assign(document.createElement(tag), props);
-  kids.flat().forEach(k => node.append(k));
-  return node;
-};
-
-const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const COLOR = /^#[0-9a-f]{6}$/i;
-
-function theme(game) {
-  const accent = COLOR.test(game.accent) ? game.accent : '#10b981';
-  const pick = (value, fallback) => (COLOR.test(value) ? value : fallback);
-  return {
-    '--accent': accent,
-    '--strong': pick(game.strong, accent),
-    '--light': pick(game.light, `color-mix(in srgb, ${accent} 8%, white)`),
-    '--dark': pick(game.dark, '#12161a')
-  };
-}
-
 function card(game, index) {
-  const link = el('a', { className: 'card', href: game.url });
-  for (const [name, value] of Object.entries(theme(game))) link.style.setProperty(name, value);
+  const article = el('article', { className: 'card' });
+  applyTheme(article, game);
 
-  const stage = el('div', { className: 'stage' });
-  stage.innerHTML = scene(game.scene);
-  stage.append(el('span', { className: 'badge' }, el('img', { src: game.icon, alt: '', width: 56, height: 56, loading: 'lazy' })));
+  const hasModes = Array.isArray(game.modes) && game.modes.length > 0;
+  const stage = el('a', { className: hasModes ? 'stage has-modes' : isBoard(game.scene) ? 'stage board' : 'stage', href: game.url, tabIndex: -1 });
+  stage.setAttribute('aria-hidden', 'true');
+  stage.innerHTML = scene(game.scene, game);
 
-  const play = el('span', { className: 'button play' }, `Play ${game.name}`);
+  const icon = el('img', { className: 'icon', src: game.icon, alt: '', width: 48, height: 48, loading: 'lazy' });
+  const play = el('a', { className: 'button play', href: game.url }, `Play ${game.name}`);
   play.insertAdjacentHTML('beforeend', ARROW);
+  const actions = el('div', { className: 'actions' });
+  if (game.about) actions.append(el('a', { className: 'secondary-button about', href: game.about, textContent: 'About' }));
+  actions.append(play);
 
-  link.append(
+  article.append(
     stage,
     el(
       'div',
       { className: 'info' },
-      el('h2', { textContent: game.name }),
-      el('p', { className: 'tag', textContent: game.tagline || '' }),
+      el('div', { className: 'head' }, icon, el('div', {}, el('h2', { textContent: game.name }), el('p', { className: 'tag', textContent: game.tagline || '' }))),
       el('p', { className: 'desc', textContent: game.description || '' }),
-      el('div', { className: 'foot' }, el('div', { className: 'chips' }, (game.tags || []).map(t => el('span', { textContent: t }))), play)
+      el('div', { className: 'foot' }, el('div', { className: 'chips' }, (game.tags || []).map(t => el('span', { textContent: t }))), actions)
     )
   );
-  const item = el('li', { className: 'game' }, link);
+  const item = el('li', { className: 'game' }, article);
   item.style.setProperty('--i', index);
   item.dataset.search = `${game.name} ${game.tagline || ''} ${(game.tags || []).join(' ')}`.toLowerCase();
   return item;
@@ -65,7 +50,7 @@ function show() {
 }
 
 try {
-  const data = await (await fetch('games.json', { cache: 'no-cache' })).json();
+  const data = await loadGames();
   document.getElementById('title').textContent = data.title || 'Arcade';
   document.getElementById('tagline').textContent = data.tagline || '';
   count.textContent = `${data.games.length} ${data.games.length === 1 ? 'game' : 'games'}`;

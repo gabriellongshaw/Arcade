@@ -5,14 +5,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arcade</title>
-  <meta name="description" content="Small games, one account.">
-  <meta name="theme-color" content="#eaf6f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1412" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Small games, all in one place.">
+  <meta name="theme-color" content="#c4f0da" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1512" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/dash.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/arcade.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/components/buttons.css">
   <link rel="stylesheet" href="assets/launcher.css">
+  <link rel="stylesheet" href="assets/responsive.css">
   <noscript><style>.fallback{display:block!important}</style></noscript>
 </head>
 <body>
@@ -23,13 +26,30 @@
     <span class="cloud three"></span>
   </div>
   <main>
+    <nav class="bar" aria-label="Arcade">
+      <div class="bar-right">
+        <a class="icon-button" href="profile/" aria-label="Profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21a8 8 0 0 1 16 0"/>
+          </svg>
+        </a>
+        <a class="icon-button" href="settings/" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/>
+            <circle cx="15" cy="6" r="2"/>
+            <circle cx="9" cy="12" r="2"/>
+            <circle cx="17" cy="18" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
     <header>
       <p class="chips">
         <span id="count">Games</span>
-        <span>One account</span>
       </p>
       <h1 id="title">Arcade</h1>
-      <p id="tagline">Small games, one account.</p>
+      <p id="tagline">Small games, all in one place.</p>
     </header>
     <input id="filter" type="search" placeholder="Search games" aria-label="Search games" hidden>
     <ul id="games" class="games" aria-live="polite"></ul>
@@ -42,7 +62,7 @@
   </main>
   <footer class="ground">
     <div class="road" aria-hidden="true"></div>
-    <p>Sign in once in any game and your username and friends follow you to the rest.</p>
+    <p>Games with accounts share one sign-in, so your username and friends follow you between them.</p>
   </footer>
   <script type="module" src="assets/launcher.js"></script>
 </body>
