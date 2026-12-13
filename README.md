@@ -18,9 +18,37 @@ Like the games, the launcher does not commit shared files. `npm run build` (run 
 
 - `404.html`, the same page every game serves, so a missing page lands on the site's not-found page
 - the font and the shared button styles
+- the sign-in code (`assets/js/site/`) and the Firebase settings (`assets/js/core/cloud.js`)
+- the release scripts (`scripts/platform/release.mjs` and `release-lib.mjs`)
 - `platform.registry.json`, the list of games, so the check fails if a game is added to the platform but not to `games.json`
 
 `platform.json` says which release (`"ref": "latest"` by default). `npm start` and `npm test` fetch on first run. The fetched files are in the generated block of `.gitignore`. Use `npm run platform -- --from ../arcade-platform` to try a local platform checkout.
+
+## Signing in
+
+The top bar has a Sign in button, like the games. It uses the same Firebase project and Google sign-in as every game, so signing in here signs you in to Dash and Flit too, and the other way round. That only works because the launcher and the games are served from the same origin (`www.gabriellongshaw.co.uk`); on `*.vercel.app` the sign-in is separate and Firebase must list that domain as authorised before the button works. The launcher only reads who you are (name and photo) from your Google account. Usernames, friends and stats stay in each game.
+
+The code is in the platform (`assets/js/site/account.js` and `auth.js`), so a fix there reaches the launcher on its next deploy. `assets/account.js` mounts it, and the pages' Content-Security-Policy allows Firebase sign-in (`npm test` checks this).
+
+## Blur
+
+The top bar blurs what scrolls under it, like the games, and Settings has the same Auto / On / Off blur control. `assets/graphics.js` starts the platform's graphics code (`js/core/graphics.js`), which tests the device and turns blur down or off when it struggles. The choice is saved on this device under `arcade:graphics`, which is why the pages carry `data-game="arcade"`.
+
+## Releases
+
+Versions work the same way as in the games and the platform. Every push to `main` runs the **Release** workflow, which reads the conventional commits since the last tag, picks the next version (`feat` is a minor release, `fix` a patch, `!` or `[major]` a major one), then creates the tag and a GitHub release with notes. Commits that are only `chore`, `docs`, `style`, `refactor`, `test` or `ci`, or marked `[skip release]`, do not release. There is no `version.json`: the tag is the version.
+
+`release.json` holds the name and repository. To release by hand: Actions, Release, Run workflow, mode `release`, optionally choosing the size of the bump.
+
+### Creating the past tags and releases
+
+Run the **Release** workflow by hand:
+
+1. Mode `history-dry-run` lists the tags it would create. It groups commits by day of work (`group` = `day`) or one tag per commit (`commit`), starting at `v0.1.0` and staying below `1.0.0`.
+2. Mode `history` creates those tags on the matching commits and then creates a release for each one, newest marked as the latest.
+3. Mode `backfill` creates releases for tags that have none. Mode `refresh` rewrites the notes of existing releases.
+
+History only tags commits before the first existing tag, so it is safe to run again after adding later tags.
 
 ## Adding a game
 
@@ -47,4 +75,4 @@ Either run `node tools/new-game.mjs ... --launcher ../arcade` from the platform 
 
 ## Deploying
 
-Any static host, with `npm run build` as the build command and the folder itself as the output. `vercel.json` sets both for Vercel, so a deploy fetches the platform files; without a build step the buttons, font and 404 page are missing from the live site. If the platform repo is private, add a `PLATFORM_TOKEN` environment variable with read access to it. To put it at the site root of `www.gabriellongshaw.co.uk`, publish it there and keep the games under `/projects/<Name>/`. Keeping the launcher and the games on the same site is what lets a player's sign-in carry across them. Add a deploy hook for it to the platform's `DEPLOY_HOOKS` secret so a platform release redeploys it too.
+Any static host, with `npm run build` as the build command and the folder itself as the output. `vercel.json` sets both for Vercel, so a deploy fetches the platform files; without a build step the buttons, font and 404 page are missing from the live site. If the platform repo is private, add a `PLATFORM_TOKEN` environment variable with read access to it. On `www.gabriellongshaw.co.uk` the portfolio proxies `/Arcade/` to this Vercel project (the `/Arcade` rewrites in its `vercel.json`) and the games stay under `/projects/<Name>/`. Keeping the launcher and the games on the same site is what lets a player's sign-in carry across them. Always link to `/Arcade/` with the trailing slash, because the page loads its files with relative paths. Add a deploy hook for it to the platform's `DEPLOY_HOOKS` secret so a platform release redeploys it too.
