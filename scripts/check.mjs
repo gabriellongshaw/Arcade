@@ -22,12 +22,20 @@ for (const g of data.games) {
   if (g.icon && !existsSync(g.icon)) problems.push(`${g.id}: icon ${g.icon} not found`);
 }
 
-for (const file of ['404.html', 'assets/css/fonts.css', 'assets/css/components/buttons.css', 'assets/fonts/ProductSans-Regular.ttf']) {
+for (const file of ['404.html', 'assets/css/fonts.css', 'assets/css/components/buttons.css', 'assets/fonts/ProductSans-Regular.ttf', 'assets/js/core/cloud.js', 'assets/js/site/auth.js', 'assets/js/site/account.js', 'assets/js/core/graphics.js', 'assets/js/components/blur-setting.js']) {
   if (!existsSync(file)) problems.push(`${file} is missing. Run npm run platform to fetch it.`);
 }
 if (existsSync('platform.registry.json')) {
   const registry = JSON.parse(readFileSync('platform.registry.json', 'utf8'));
   for (const game of registry.games) if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
+}
+for (const page of ['index.html', 'profile/index.html', 'settings/index.html']) {
+  const html = readFileSync(page, 'utf8');
+  if (!html.includes('id="account"')) problems.push(`${page}: missing the account container`);
+  if (!html.includes('assets/graphics.js')) problems.push(`${page}: missing assets/graphics.js`);
+  if (!html.includes('class="bar-blur"')) problems.push(`${page}: missing the bar blur layers`);
+  if (!html.includes('assets/account.js')) problems.push(`${page}: missing assets/account.js`);
+  if (!html.includes('https://www.gstatic.com')) problems.push(`${page}: the Content-Security-Policy does not allow Firebase sign-in`);
 }
 console.log(problems.length ? problems.join('\n') : `games.json ok (${data.games.length} games)`);
 process.exit(problems.length ? 1 : 0);
