@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-game="arcade">
+<html lang="en" data-game="arcade" data-name="Arcade">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
@@ -9,39 +9,43 @@
   <meta name="theme-color" content="#c4f0da" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1512" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="../manifest.json">
-  <link rel="icon" href="../icons/arcade.svg" type="image/svg+xml">
-  <link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="icon" href="../assets/images/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/images/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/variables.css">
   <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/components/screens.css">
+  <link rel="stylesheet" href="../assets/css/components/sky.css">
+  <link rel="stylesheet" href="../assets/css/components/bar.css">
   <link rel="stylesheet" href="../assets/css/components/buttons.css">
-  <link rel="stylesheet" href="../assets/launcher.css">
-  <link rel="stylesheet" href="../assets/responsive.css">
-  <noscript><style>.fallback{display:block!important}</style></noscript>
+  <link rel="stylesheet" href="../assets/css/components/account.css">
+  <link rel="stylesheet" href="../assets/css/components/settings.css">
+  <link rel="stylesheet" href="../assets/css/components/cards.css">
+  <link rel="stylesheet" href="../assets/css/components/hub.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <noscript><style>body{opacity:1}.fallback{display:block!important}</style></noscript>
 </head>
-<body data-page="settings">
+<body data-page="settings" class="settings-page">
   <div class="sky" aria-hidden="true">
     <span class="orb"></span>
     <span class="cloud one"></span>
     <span class="cloud two"></span>
     <span class="cloud three"></span>
   </div>
-  <main>
-    <nav class="bar" aria-label="Arcade">
-      <div class="bar-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="page">
+    <main>
+      <nav class="bar" aria-label="Arcade">
+        <div class="bar-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <a class="leave-button" href="../" aria-label="Back to Arcade">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m15 18-6-6 6-6"/>
         </svg>
         <span class="leave-label">Arcade</span>
       </a>
-      <div class="bar-right">
-        <a class="icon-button" href="../profile/" aria-label="Profile">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21a8 8 0 0 1 16 0"/>
-          </svg>
-        </a>
-        <a class="icon-button" href="../settings/" aria-label="Settings" aria-current="page">
+        <div class="bar-right">
+          <a class="icon-button" href="../settings/" aria-label="Settings" aria-current="page">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/>
             <circle cx="15" cy="6" r="2"/>
@@ -49,31 +53,30 @@
             <circle cx="17" cy="18" r="2"/>
           </svg>
         </a>
-        <div class="account hidden" id="account"></div>
-      </div>
-    </nav>
-    <header>
-      <h1>Settings</h1>
-      <p id="note"></p>
-    </header>
-    <section class="settings-card" aria-labelledby="set-graphics">
-      <h2 class="settings-head" id="set-graphics">Graphics</h2>
-      <div id="graphics-group"></div>
-      <p class="settings-note">Auto turns blur off on devices that struggle with it. Choose Off to save battery or On to always keep it.</p>
-    </section>
-    <ul id="games" class="hub" aria-live="polite"></ul>
-    <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
+          <div class="account pending" id="account"></div>
+        </div>
+      </nav>
+      <header>
+        <h1>Settings</h1>
+        <p id="note"></p>
+      </header>
+      <section class="settings-card" aria-labelledby="set-graphics">
+        <h2 class="settings-head" id="set-graphics">Graphics</h2>
+        <div class="settings-group" id="graphics-group"></div>
+        <p class="settings-note">Auto turns blur off on devices that struggle with it. Choose Off to save battery or On to always keep it.</p>
+      </section>
+      <ul id="games" class="hub" aria-live="polite"></ul>
+      <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
     <svg class="skyline" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
       <path class="back" d="M0 200V55H55V114H129V53H192V50H262V122H339V129H417V97H487V101H562V70H614V60H688V80H758V111H838V111H892V81H965V129H1052V122H1134V55H1184V92H1200V200z"/>
       <path class="front" d="M0 200V115H78V116H163V121H272V142H351V116H433V158H520V119H581V140H663V131H753V159H853V142H909V161H978V136H1033V114H1134V130H1200V200z"/>
     </svg>
-  </main>
-  <footer class="ground">
-    <div class="road" aria-hidden="true"></div>
-    <p>Games with accounts share one sign-in, so your username and friends follow you between them.</p>
-  </footer>
-  <script type="module" src="../assets/hub.js"></script>
-  <script type="module" src="../assets/account.js"></script>
-  <script type="module" src="../assets/graphics.js"></script>
+    </main>
+    <footer class="ground">
+      <div class="road" aria-hidden="true"></div>
+      <p>Games with accounts share one sign-in, so your username and friends follow you between them.</p>
+    </footer>
+  </div>
+  <script type="module" src="../assets/js/pages/settings.js"></script>
 </body>
 </html>
