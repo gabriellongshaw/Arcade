@@ -6,6 +6,13 @@ node_modules/
 /assets/css/components/buttons.css
 /assets/css/fonts.css
 /assets/fonts/ProductSans-Regular.ttf
+/assets/js/components/blur-setting.js
+/assets/js/core/cloud.js
+/assets/js/core/graphics.js
+/assets/js/site/account.js
+/assets/js/site/auth.js
 /platform.lock.json
 /platform.registry.json
+/scripts/platform/release-lib.mjs
+/scripts/platform/release.mjs
 # <<< platform files <<<
