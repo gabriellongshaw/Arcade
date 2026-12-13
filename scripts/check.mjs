@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 const data = JSON.parse(readFileSync('games.json', 'utf8'));
 const problems = [];
 const seen = new Set();
@@ -22,20 +23,54 @@ for (const g of data.games) {
   if (g.icon && !existsSync(g.icon)) problems.push(`${g.id}: icon ${g.icon} not found`);
 }
 
-for (const file of ['404.html', 'assets/css/fonts.css', 'assets/css/components/buttons.css', 'assets/fonts/ProductSans-Regular.ttf', 'assets/js/core/cloud.js', 'assets/js/site/auth.js', 'assets/js/site/account.js', 'assets/js/core/graphics.js', 'assets/js/components/blur-setting.js']) {
+for (const file of [
+  '404.html',
+  'assets/fonts/ProductSans-Regular.ttf',
+  'assets/css/fonts.css',
+  'assets/css/animations.css',
+  'assets/css/components/buttons.css',
+  'assets/css/components/account.css',
+  'assets/css/components/settings.css',
+  'assets/js/core/cloud.js',
+  'assets/js/core/graphics.js',
+  'assets/js/core/motion.js',
+  'assets/js/components/blur-setting.js',
+  'assets/js/site/auth.js',
+  'assets/js/site/account.js'
+]) {
   if (!existsSync(file)) problems.push(`${file} is missing. Run npm run platform to fetch it.`);
 }
 if (existsSync('platform.registry.json')) {
   const registry = JSON.parse(readFileSync('platform.registry.json', 'utf8'));
   for (const game of registry.games) if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
 }
+const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
+for (const icon of manifest.icons) if (!existsSync(icon.src)) problems.push(`manifest.json: ${icon.src} not found`);
+
 for (const page of ['index.html', 'profile/index.html', 'settings/index.html']) {
   const html = readFileSync(page, 'utf8');
   if (!html.includes('id="account"')) problems.push(`${page}: missing the account container`);
-  if (!html.includes('assets/graphics.js')) problems.push(`${page}: missing assets/graphics.js`);
   if (!html.includes('class="bar-blur"')) problems.push(`${page}: missing the bar blur layers`);
-  if (!html.includes('assets/account.js')) problems.push(`${page}: missing assets/account.js`);
   if (!html.includes('https://www.gstatic.com')) problems.push(`${page}: the Content-Security-Policy does not allow Firebase sign-in`);
+  if (/aria-label="Profile"/.test(html)) problems.push(`${page}: Profile belongs in the account menu, not the top bar`);
+  if (!/<script type="module" src="[^"]*assets\/js\/pages\/[a-z]+\.js">/.test(html)) problems.push(`${page}: missing its page script in assets/js/pages/`);
+  for (const [, ref] of html.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
+    if (/^(https?:|data:|mailto:)/.test(ref) || ref.endsWith('/')) continue;
+    if (!existsSync(join(dirname(page), ref))) problems.push(`${page}: ${ref} not found`);
+  }
 }
+
+function walk(file, from, seen) {
+  if (seen.has(file)) return;
+  seen.add(file);
+  if (!existsSync(file)) {
+    problems.push(`${from} imports ${file}, which is missing`);
+    return;
+  }
+  for (const [, ref] of readFileSync(file, 'utf8').matchAll(/(?:from|import)\s+['"](\.[^'"]+)['"]/g)) walk(join(dirname(file), ref), file, seen);
+}
+const visited = new Set();
+for (const script of ['home', 'profile', 'settings']) walk(`assets/js/pages/${script}.js`, "index", visited);
+
 console.log(problems.length ? problems.join('\n') : `games.json ok (${data.games.length} games)`);
 process.exit(problems.length ? 1 : 0);
