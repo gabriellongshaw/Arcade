@@ -10,7 +10,7 @@
       "url": "https://www.gabriellongshaw.co.uk/projects/Dash/",
       "accent": "#10b981",
       "dark": "#0b1512",
-      "icon": "icons/dash.svg",
+      "icon": "assets/images/games/dash.svg",
       "tags": [
         "runner",
         "3D"
@@ -20,8 +20,8 @@
       "about": "https://www.gabriellongshaw.co.uk/project/Dash/",
       "account": true,
       "preview": {
-        "light": "previews/dash-light.webp",
-        "dark": "previews/dash-dark.webp"
+        "light": "assets/images/previews/dash-light.webp",
+        "dark": "assets/images/previews/dash-dark.webp"
       }
     },
     {
@@ -32,7 +32,7 @@
       "url": "https://www.gabriellongshaw.co.uk/projects/Flit/",
       "accent": "#f97316",
       "dark": "#1a0f14",
-      "icon": "icons/flit.svg",
+      "icon": "assets/images/games/flit.svg",
       "tags": [
         "one-tap"
       ],
@@ -41,8 +41,8 @@
       "about": "https://www.gabriellongshaw.co.uk/project/Flit/",
       "account": true,
       "preview": {
-        "light": "previews/flit-light.webp",
-        "dark": "previews/flit-dark.webp"
+        "light": "assets/images/previews/flit-light.webp",
+        "dark": "assets/images/previews/flit-dark.webp"
       }
     },
     {
@@ -52,7 +52,7 @@
       "description": "The classic drop game. Play on one device, online with a room code, or against a bot from easy to impossible.",
       "url": "https://www.gabriellongshaw.co.uk/projects/connectfour/",
       "about": "https://www.gabriellongshaw.co.uk/project/connectfour/",
-      "icon": "icons/connectfour.svg",
+      "icon": "assets/images/games/connectfour.svg",
       "accent": "#1a8cff",
       "strong": "#0b5fcc",
       "light": "#f9f9f9",
@@ -62,8 +62,8 @@
         "2 players"
       ],
       "preview": {
-        "light": "previews/connectfour-light.webp",
-        "dark": "previews/connectfour-dark.webp"
+        "light": "assets/images/previews/connectfour-light.webp",
+        "dark": "assets/images/previews/connectfour-dark.webp"
       }
     },
     {
@@ -73,7 +73,7 @@
       "description": "Place discs to flip your opponent's. Play on one device, online with a room code, or against a bot from easy to impossible.",
       "url": "https://www.gabriellongshaw.co.uk/projects/Othello/",
       "about": "https://www.gabriellongshaw.co.uk/project/Othello/",
-      "icon": "icons/othello.svg",
+      "icon": "assets/images/games/othello.svg",
       "accent": "#10b981",
       "strong": "#047857",
       "light": "#f3faf6",
@@ -83,8 +83,8 @@
         "2 players"
       ],
       "preview": {
-        "light": "previews/othello-light.webp",
-        "dark": "previews/othello-dark.webp"
+        "light": "assets/images/previews/othello-light.webp",
+        "dark": "assets/images/previews/othello-dark.webp"
       }
     }
   ]
