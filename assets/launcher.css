@@ -488,7 +488,7 @@ header p:not(.chips) {
   content: "";
   position: absolute;
   inset: 0 0 -18px 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 85%, transparent) 0%,
     color-mix(in srgb, var(--bg) 85%, transparent) 30%,
@@ -499,6 +499,94 @@ header p:not(.chips) {
     color-mix(in srgb, var(--bg) 16%, transparent) 80%,
     color-mix(in srgb, var(--bg) 4.2%, transparent) 90%,
     color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+}
+
+.no-blur .bar::before {
+  inset: 0 0 -26px 0;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 96%, transparent) 45%,
+    color-mix(in srgb, var(--bg) 78.5%, transparent) 60%,
+    color-mix(in srgb, var(--bg) 54.5%, transparent) 70%,
+    color-mix(in srgb, var(--bg) 28.9%, transparent) 80%,
+    color-mix(in srgb, var(--bg) 8.4%, transparent) 90%,
+    color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+}
+
+.bar > .bar-blur {
+  position: absolute;
+  inset: 0 0 -18px 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.no-blur .bar > .bar-blur {
+  display: none;
+}
+
+.lite-blur .bar-blur i:not(:nth-child(4)):not(:nth-child(7)):not(:nth-child(10)) {
+  display: none;
+}
+
+.bar-blur i {
+  position: absolute;
+  inset: 0;
+  font-style: normal;
+  -webkit-backdrop-filter: blur(var(--gblur, 1px));
+  backdrop-filter: blur(var(--gblur, 1px));
+  -webkit-mask-image: var(--gmask);
+  mask-image: var(--gmask);
+}
+
+.bar-blur i:nth-child(1) {
+  --gblur: 0.2px;
+  --gmask: linear-gradient(to bottom, #000 85.42%, rgba(0,0,0,0.84) 89.06%, rgba(0,0,0,0.5) 92.71%, rgba(0,0,0,0.16) 96.35%, transparent 100%);
+}
+
+.bar-blur i:nth-child(2) {
+  --gblur: 0.36px;
+  --gmask: linear-gradient(to bottom, #000 78.12%, rgba(0,0,0,0.84) 82.29%, rgba(0,0,0,0.5) 86.46%, rgba(0,0,0,0.16) 90.62%, transparent 94.79%);
+}
+
+.bar-blur i:nth-child(3) {
+  --gblur: 0.47px;
+  --gmask: linear-gradient(to bottom, #000 70.83%, rgba(0,0,0,0.84) 75.26%, rgba(0,0,0,0.5) 79.69%, rgba(0,0,0,0.16) 84.11%, transparent 88.54%);
+}
+
+.bar-blur i:nth-child(4) {
+  --gblur: 0.85px;
+  --gmask: linear-gradient(to bottom, #000 64.58%, rgba(0,0,0,0.84) 68.75%, rgba(0,0,0,0.5) 72.92%, rgba(0,0,0,0.16) 77.08%, transparent 81.25%);
+}
+
+.bar-blur i:nth-child(5) {
+  --gblur: 1.44px;
+  --gmask: linear-gradient(to bottom, #000 57.29%, rgba(0,0,0,0.84) 61.46%, rgba(0,0,0,0.5) 65.62%, rgba(0,0,0,0.16) 69.79%, transparent 73.96%);
+}
+
+.bar-blur i:nth-child(6) {
+  --gblur: 2.07px;
+  --gmask: linear-gradient(to bottom, #000 47.92%, rgba(0,0,0,0.84) 52.6%, rgba(0,0,0,0.5) 57.29%, rgba(0,0,0,0.16) 61.98%, transparent 66.67%);
+}
+
+.bar-blur i:nth-child(7) {
+  --gblur: 2.88px;
+  --gmask: linear-gradient(to bottom, #000 35.42%, rgba(0,0,0,0.84) 40.62%, rgba(0,0,0,0.5) 45.83%, rgba(0,0,0,0.16) 51.04%, transparent 56.25%);
+}
+
+.bar-blur i:nth-child(8) {
+  --gblur: 3.83px;
+  --gmask: linear-gradient(to bottom, #000 22.92%, rgba(0,0,0,0.84) 28.12%, rgba(0,0,0,0.5) 33.33%, rgba(0,0,0,0.16) 38.54%, transparent 43.75%);
+}
+
+.bar-blur i:nth-child(9) {
+  --gblur: 4.95px;
+  --gmask: linear-gradient(to bottom, #000 10.42%, rgba(0,0,0,0.84) 15.62%, rgba(0,0,0,0.5) 20.83%, rgba(0,0,0,0.16) 26.04%, transparent 31.25%);
+}
+
+.bar-blur i:nth-child(10) {
+  --gblur: 6.75px;
+  --gmask: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.84) 4.69%, rgba(0,0,0,0.5) 9.38%, rgba(0,0,0,0.16) 14.06%, transparent 18.75%);
 }
 
 .bar-right {
@@ -615,4 +703,221 @@ header p:not(.chips) {
 
 body[data-page] header h1 {
   font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.account {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.account.pending {
+  visibility: hidden;
+}
+
+.account-btn {
+  height: 40px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  gap: 8px;
+}
+
+.account-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.account-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 5px;
+  border: none;
+  border-radius: 999px;
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  font-family: var(--font-family);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.account-chip:hover {
+  background: var(--button-secondary-bg-hover);
+}
+
+.account-chip:active {
+  transform: scale(0.97);
+}
+
+.account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  object-fit: cover;
+}
+
+.account-menu {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  z-index: 50;
+  min-width: 130px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--ground-line) 30%, transparent);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ground-line) 18%, transparent), 0 2px 8px rgba(16, 38, 27, 0.08);
+  transform-origin: top right;
+}
+
+.account-menu-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.account-menu-item:hover {
+  background: var(--button-secondary-bg);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 1100;
+  width: max-content;
+  max-width: min(90vw, 420px);
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--ground-line) 30%, transparent);
+  border-radius: 22px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ground-line) 18%, transparent);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 14px) scale(0.94);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto 14px;
+  padding: 12px 12px 14px;
+  border: 2px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 18px;
+  background: var(--card-bg);
+}
+
+.settings-head {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--meta-text);
+}
+
+.settings-note {
+  margin: 4px 12px 0;
+  line-height: 1.4;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--meta-text);
+}
+
+.sound-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 6px 6px 6px 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.sound-segment {
+  --i: 0;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 52px);
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--button-secondary-bg);
+}
+
+.sound-pill {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: 52px;
+  border-radius: 999px;
+  background: var(--button-bg);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 0.38s cubic-bezier(0.34, 1.3, 0.5, 1);
+  will-change: transform;
+}
+
+.sound-segment-btn {
+  position: relative;
+  z-index: 1;
+  padding: 5px 0;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--meta-text);
+  font-family: var(--font-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.25s ease;
+}
+
+.sound-segment-btn[aria-checked="true"] {
+  color: var(--button-text);
 }

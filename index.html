@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-game="arcade">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Arcade</title>
   <meta name="description" content="Small games, all in one place.">
@@ -27,6 +27,7 @@
   </div>
   <main>
     <nav class="bar" aria-label="Arcade">
+      <div class="bar-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="bar-right">
         <a class="icon-button" href="profile/" aria-label="Profile">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -42,6 +43,7 @@
             <circle cx="17" cy="18" r="2"/>
           </svg>
         </a>
+        <div class="account hidden" id="account"></div>
       </div>
     </nav>
     <header>
@@ -65,5 +67,7 @@
     <p>Games with accounts share one sign-in, so your username and friends follow you between them.</p>
   </footer>
   <script type="module" src="assets/launcher.js"></script>
+  <script type="module" src="assets/account.js"></script>
+  <script type="module" src="assets/graphics.js"></script>
 </body>
 </html>
