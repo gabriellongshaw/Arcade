@@ -1,11 +1,18 @@
-import { ARROW, el, applyTheme, loadGames } from './common.js';
+import { el } from '../core/html.js';
+import { applyTheme } from '../core/games.js';
+import { ARROW } from './icons.js';
 
-const list = document.getElementById('games');
-const filter = document.getElementById('filter');
-const empty = document.getElementById('empty');
-const count = document.getElementById('count');
+const reveal = img => {
+  const show = () => img.classList.add('loaded');
+  if (img.complete) show();
+  else {
+    img.addEventListener('load', show, { once: true });
+    img.addEventListener('error', show, { once: true });
+  }
+  return img;
+};
 
-function card(game, index) {
+export function gameCard(game, index) {
   const article = el('article', { className: 'card' });
   applyTheme(article, game);
 
@@ -15,11 +22,11 @@ function card(game, index) {
   if (preview && preview.light) {
     const picture = el('picture');
     if (preview.dark) picture.append(el('source', { media: '(prefers-color-scheme: dark)', srcset: preview.dark }));
-    picture.append(el('img', { src: preview.light, alt: '', width: 800, height: 380, loading: index ? 'lazy' : 'eager' }));
+    picture.append(reveal(el('img', { src: preview.light, alt: '', width: 800, height: 380, loading: index ? 'lazy' : 'eager' })));
     stage.append(picture);
   } else {
     stage.classList.add('empty');
-    stage.append(el('img', { src: game.icon, alt: '', width: 84, height: 84 }));
+    stage.append(reveal(el('img', { src: game.icon, alt: '', width: 84, height: 84 })));
   }
 
   const icon = el('img', { className: 'icon', src: game.icon, alt: '', width: 48, height: 48, loading: 'lazy' });
@@ -36,7 +43,7 @@ function card(game, index) {
       { className: 'info' },
       el('div', { className: 'head' }, icon, el('div', {}, el('h2', { textContent: game.name }), el('p', { className: 'tag', textContent: game.tagline || '' }))),
       el('p', { className: 'desc', textContent: game.description || '' }),
-      el('div', { className: 'foot' }, el('div', { className: 'chips' }, (game.tags || []).map(t => el('span', { textContent: t }))), actions)
+      el('div', { className: 'foot' }, el('div', { className: 'chips' }, (game.tags || []).map(tag => el('span', { textContent: tag }))), actions)
     )
   );
   const item = el('li', { className: 'game' }, article);
@@ -45,27 +52,11 @@ function card(game, index) {
   return item;
 }
 
-function show() {
-  const q = filter.value.trim().toLowerCase();
-  let shown = 0;
-  for (const item of list.children) {
-    const match = !q || item.dataset.search.includes(q);
-    item.hidden = !match;
-    shown += match;
-  }
-  empty.hidden = shown > 0;
-}
-
-try {
-  const data = await loadGames();
-  document.getElementById('title').textContent = data.title || 'Arcade';
-  document.getElementById('tagline').textContent = data.tagline || '';
-  count.textContent = `${data.games.length} ${data.games.length === 1 ? 'game' : 'games'}`;
-  list.replaceChildren(...data.games.map(card));
-  if (data.games.length > 6) {
-    filter.hidden = false;
-    filter.addEventListener('input', show);
-  }
-} catch {
-  list.replaceChildren(el('li', { className: 'note', textContent: 'The game list could not be loaded. Try again in a moment.' }));
+export function skeletonCards(count) {
+  return Array.from({ length: count }, (_, index) => {
+    const card = el('article', { className: 'card skeleton', ariaHidden: 'true' }, el('div', { className: 'stage' }), el('div', { className: 'info' }, el('span'), el('span'), el('span')));
+    const item = el('li', { className: 'game' }, card);
+    item.style.setProperty('--i', index);
+    return item;
+  });
 }
