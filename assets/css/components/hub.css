@@ -1,0 +1,59 @@
+.hub {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.hub .game {
+  animation-name: cardIn;
+  animation-duration: 0.45s;
+  animation-delay: calc(0.29s + var(--i, 0) * 0.08s);
+}
+
+.hub-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  height: auto;
+  padding: 16px 18px;
+}
+
+.hub-text {
+  flex: 1;
+  min-width: 160px;
+}
+
+.hub-text h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hub-card .tag {
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.settings-page .settings-card {
+  max-width: 720px;
+  margin: 0 auto 14px;
+  animation: cardIn 0.45s cubic-bezier(0.33, 1, 0.68, 1) 0.22s backwards;
+}
+
+.hub-card.skeleton {
+  min-height: 82px;
+}
+
+.hub-sk {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--secondary-bg);
+  animation: skeletonPulse 1s ease-in-out infinite alternate;
+}

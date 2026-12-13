@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --bg: #c4f0da;
+  --secondary-bg: #e3f4ea;
+  --card-bg: #ffffff;
+  --text: #10261b;
+  --meta-text: rgba(16, 38, 27, 0.7);
+  --border: #cde9da;
+  --header-color: #10261b;
+  --accent: #10b981;
+  --accent-strong: #047857;
+  --accent-fill: #047857;
+  --on-accent: #ffffff;
+  --focus-ring: #047857;
+  --accent-soft: #34d399;
+  --button-bg: #047857;
+  --button-bg-hover: #065f46;
+  --button-text: #ffffff;
+  --button-secondary-bg: #e3f4ea;
+  --button-secondary-bg-hover: #cdecd9;
+  --button-secondary-text: #10261b;
+  --shadow-soft: 0 10px 30px rgba(16, 185, 129, 0.2), 0 2px 8px rgba(16, 38, 27, 0.08);
+  --shape-large: 22px;
+  --font-family: ProductSansRegular, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hazard: #8b5cf6;
+
+  --sky-top: #c4f0da;
+  --sky-bottom: #f3faf6;
+  --orb: #ffffff;
+  --orb-glow: rgba(255, 255, 255, 0.55);
+  --cloud: rgba(255, 255, 255, 0.9);
+  --far: #c3ead6;
+  --near: #9ddcbe;
+  --ground: #14231c;
+  --ground-line: #34d399;
+  --ground-text: rgba(232, 247, 239, 0.7);
+  --road-dash: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1512;
+    --secondary-bg: #183226;
+    --card-bg: #14201b;
+    --text: #eaf6f0;
+    --meta-text: rgba(234, 246, 240, 0.62);
+    --border: #24473a;
+    --header-color: #e8f7ef;
+    --accent-strong: #34d399;
+    --focus-ring: #6ee7b7;
+    --accent-soft: #6ee7b7;
+    --button-secondary-bg: #183226;
+    --button-secondary-bg-hover: #204131;
+    --button-secondary-text: #eaf6f0;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --hazard: #a78bfa;
+
+    --sky-top: #0b1512;
+    --sky-bottom: #17382b;
+    --orb: #d7f5e6;
+    --orb-glow: rgba(110, 231, 183, 0.22);
+    --cloud: rgba(110, 231, 183, 0.12);
+    --far: #12281f;
+    --near: #1a3b2d;
+    --ground: #050c09;
+    --ground-line: #1bb37a;
+    --ground-text: rgba(232, 247, 239, 0.55);
+    --road-dash: rgba(255, 255, 255, 0.3);
+  }
+}

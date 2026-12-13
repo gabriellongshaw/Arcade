@@ -1,0 +1,225 @@
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 22px;
+  list-style: none;
+}
+
+.game {
+  animation: popIn 0.5s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  animation-delay: calc(0.29s + var(--i, 0) * 0.08s);
+}
+
+.game[hidden] {
+  display: none;
+}
+
+.card {
+  --surface: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: calc(var(--shape-large) + 6px);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--accent) 20%, transparent), 0 2px 8px rgba(16, 38, 27, 0.08);
+  transition: transform 0.25s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.25s ease;
+}
+
+.stage {
+  position: relative;
+  display: block;
+  aspect-ratio: 400 / 190;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--light);
+}
+
+.stage picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.stage img.loaded {
+  opacity: 1;
+  transform: none;
+}
+
+.stage.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 14%, var(--light));
+}
+
+.stage.empty img {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.info h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tag {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--strong);
+}
+
+.desc {
+  margin: 14px 0 18px;
+  line-height: 1.5;
+  color: var(--meta-text);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.foot .chips span {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--strong);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.play {
+  --button-bg: var(--strong);
+  --button-bg-hover: color-mix(in srgb, var(--strong) 82%, black);
+  --button-text: #fff;
+  min-width: 0;
+  padding: 0.75rem 1.5rem;
+}
+
+.games .game:first-child .play {
+  animation: glowPulse 2.8s ease-out 1.6s infinite;
+}
+
+.card .secondary-button {
+  --button-secondary-bg: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --button-secondary-bg-hover: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  --button-secondary-text: var(--strong);
+  min-width: 0;
+  padding: 0.75rem 1.4rem;
+  font-size: 1.05rem;
+}
+
+.skeleton {
+  pointer-events: none;
+}
+
+.skeleton .stage {
+  background: var(--secondary-bg);
+  animation: skeletonPulse 1s ease-in-out infinite alternate;
+}
+
+.skeleton .info > span {
+  display: block;
+  height: 18px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: var(--secondary-bg);
+  animation: skeletonPulse 1s ease-in-out infinite alternate;
+}
+
+.skeleton .info > span:nth-child(1) { width: 46%; height: 30px; }
+.skeleton .info > span:nth-child(2) { width: 92%; }
+.skeleton .info > span:nth-child(3) { width: 64%; margin-bottom: 0; }
+
+@keyframes skeletonPulse {
+  from { background: var(--secondary-bg); }
+  to   { background: var(--border); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    --surface: color-mix(in srgb, var(--accent) 9%, var(--dark));
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  .stage {
+    background: var(--dark);
+  }
+  .stage.empty {
+    background: color-mix(in srgb, var(--accent) 14%, var(--dark));
+  }
+  .tag,
+  .foot .chips span,
+  .card .secondary-button {
+    color: var(--accent);
+  }
+  .card .secondary-button {
+    --button-secondary-text: var(--accent);
+  }
+  .play {
+    --button-bg: color-mix(in srgb, var(--accent) 88%, black);
+    --button-bg-hover: var(--accent);
+    --button-text: var(--dark);
+  }
+}
+
+@media (hover: hover) {
+  .game .card:hover {
+    transform: translateY(-3px);
+  }
+  .game .card:hover:active {
+    transform: scale(0.99);
+  }
+  .play:hover svg {
+    transform: translateX(3px);
+  }
+}
