@@ -86,6 +86,48 @@
         "light": "assets/images/previews/othello-light.webp",
         "dark": "assets/images/previews/othello-dark.webp"
       }
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "tagline": "Eat. Grow. Don't crash.",
+      "description": "The classic snake game. Eat apples, grow longer, and unlock colours, hats, apples and boards.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Snake/",
+      "accent": "#84cc16",
+      "dark": "#0f1a0a",
+      "icon": "assets/images/games/snake.svg",
+      "tags": [
+        "classic"
+      ],
+      "strong": "#4d7c0f",
+      "light": "#f7fee7",
+      "about": "https://www.gabriellongshaw.co.uk/project/Snake/",
+      "account": true,
+      "preview": {
+        "light": "assets/images/previews/snake-light.webp",
+        "dark": "assets/images/previews/snake-dark.webp"
+      }
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "tagline": "Fly. Shoot. Survive.",
+      "description": "A fast space shooter. Blast asteroids and aliens, grab power-ups, and unlock ships, trails, lasers and worlds.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Nova/",
+      "accent": "#6366f1",
+      "dark": "#0d0b1f",
+      "icon": "assets/images/games/nova.svg",
+      "tags": [
+        "shooter"
+      ],
+      "strong": "#4338ca",
+      "light": "#f5f3ff",
+      "about": "https://www.gabriellongshaw.co.uk/project/Nova/",
+      "account": true,
+      "preview": {
+        "light": "assets/images/previews/nova-light.webp",
+        "dark": "assets/images/previews/nova-dark.webp"
+      }
     }
   ]
 }
