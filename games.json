@@ -128,6 +128,27 @@
         "light": "assets/images/previews/nova-light.webp",
         "dark": "assets/images/previews/nova-dark.webp"
       }
+    },
+    {
+      "id": "brix",
+      "name": "Brix",
+      "tagline": "Bounce. Break. Repeat.",
+      "description": "A fast brick breaker. Smash every brick, catch power-ups, and unlock paddles, balls, bricks and boards.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Brix/",
+      "accent": "#ec4899",
+      "dark": "#190a14",
+      "icon": "assets/images/games/brix.svg",
+      "tags": [
+        "classic"
+      ],
+      "strong": "#be185d",
+      "light": "#fff1f7",
+      "about": "https://www.gabriellongshaw.co.uk/project/Brix/",
+      "account": true,
+      "preview": {
+        "light": "assets/images/previews/brix-light.webp",
+        "dark": "assets/images/previews/brix-dark.webp"
+      }
     }
   ]
 }
