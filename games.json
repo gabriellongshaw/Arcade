@@ -149,6 +149,27 @@
         "light": "assets/images/previews/brix-light.webp",
         "dark": "assets/images/previews/brix-dark.webp"
       }
+    },
+    {
+      "id": "tower",
+      "name": "Tower",
+      "tagline": "Tap. Stack. Reach higher.",
+      "description": "A fast block stacker. Time each drop, land perfects, and unlock blocks, finishes, effects and skies.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Tower/",
+      "accent": "#14b8a6",
+      "dark": "#06191a",
+      "icon": "assets/images/games/tower.svg",
+      "tags": [
+        "stacker"
+      ],
+      "strong": "#0f766e",
+      "light": "#f0fdfa",
+      "about": "https://www.gabriellongshaw.co.uk/project/Tower/",
+      "account": true,
+      "preview": {
+        "light": "assets/images/previews/tower-light.webp",
+        "dark": "assets/images/previews/tower-dark.webp"
+      }
     }
   ]
 }
