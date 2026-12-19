@@ -170,6 +170,27 @@
         "light": "assets/images/previews/tower-light.webp",
         "dark": "assets/images/previews/tower-dark.webp"
       }
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "tagline": "Spin. Thrust. Blast.",
+      "description": "An asteroid blaster. Rotate, thrust and shoot rocks apart, then unlock ships, trails, lasers and worlds.",
+      "url": "https://www.gabriellongshaw.co.uk/projects/Drift/",
+      "accent": "#f97316",
+      "dark": "#140a05",
+      "icon": "assets/images/games/drift.svg",
+      "tags": [
+        "shooter"
+      ],
+      "strong": "#c2410c",
+      "light": "#fff7ed",
+      "about": "https://www.gabriellongshaw.co.uk/project/Drift/",
+      "account": true,
+      "preview": {
+        "light": "assets/images/previews/drift-light.webp",
+        "dark": "assets/images/previews/drift-dark.webp"
+      }
     }
   ]
 }
