@@ -36,13 +36,23 @@ for (const file of [
   'assets/js/core/motion.js',
   'assets/js/components/blur-setting.js',
   'assets/js/site/auth.js',
-  'assets/js/site/account.js'
+  'assets/js/site/account.js',
+  'assets/css/components/friends.css',
+  'assets/css/components/player.css',
+  'assets/js/core/privacy.js',
+  'assets/js/components/ui.js'
 ]) {
   if (!existsSync(file)) problems.push(`${file} is missing. Run npm run platform to fetch it.`);
 }
 if (existsSync('platform.registry.json')) {
   const registry = JSON.parse(readFileSync('platform.registry.json', 'utf8'));
-  for (const game of registry.games) if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
+  for (const game of registry.games) {
+    if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
+    if (!game.apiUrl) continue;
+    for (const page of ['index.html', 'profile/index.html', 'settings/index.html']) {
+      if (!readFileSync(page, 'utf8').includes(` ${new URL(game.apiUrl).origin}`)) problems.push(`${page}: the Content-Security-Policy does not allow the ${game.id} API`);
+    }
+  }
 }
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 for (const icon of manifest.icons) if (!existsSync(icon.src)) problems.push(`manifest.json: ${icon.src} not found`);

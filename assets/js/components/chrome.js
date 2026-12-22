@@ -1,6 +1,7 @@
 import { initGraphics } from '../core/graphics.js';
 import { fadeLinks, initPageFadeIn, navigateTo } from '../core/transition.js';
 import { mountAccount } from '../site/account.js';
+import { startAccount } from '../core/account-store.js';
 
 const PRESSABLE = '.button, .leave-button';
 
@@ -19,5 +20,6 @@ export function mountChrome({ root = '' } = {}) {
   initPageFadeIn();
   fadeLinks();
   pressFeedback();
+  startAccount();
   mountAccount(document.getElementById('account'), { profileUrl: `${root}profile/`, navigate: navigateTo });
 }

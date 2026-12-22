@@ -4,7 +4,7 @@ import { ARROW } from './icons.js';
 
 export const HUBS = {
   profile: {
-    note: 'Games with accounts share one sign-in. Pick a game to open your profile and friends there.',
+    note: 'Pick a game to see your stats and friends there.',
     links: [['Profile', 'profile/'], ['Friends', 'friends/']]
   },
   settings: {
@@ -36,6 +36,9 @@ export function skeletonHub(count) {
     const card = el('article', { className: 'card hub-card skeleton', ariaHidden: 'true' }, el('span', { className: 'hub-sk' }));
     const item = el('li', { className: 'game' }, card);
     item.style.setProperty('--i', index);
+    return item;
+  });
+}ty('--i', index);
     return item;
   });
 }

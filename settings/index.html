@@ -2,7 +2,7 @@
 <html lang="en" data-game="arcade" data-name="Arcade">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://dash-gamma-cyan.vercel.app https://flit-tau.vercel.app https://snake-delta-drab.vercel.app https://nova-weld-three.vercel.app https://brix-lac.vercel.app https://tower-taupe-chi.vercel.app https://drift-beta-neon.vercel.app https://connectfour-gray.vercel.app https://othello-sandy.vercel.app; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Settings | Arcade</title>
   <meta name="description" content="Change sound, graphics and controls in any Arcade game.">
@@ -60,6 +60,12 @@
         <h1>Settings</h1>
         <p id="note"></p>
       </header>
+      <section class="settings-card" aria-labelledby="set-account">
+        <h2 class="settings-head" id="set-account">Account</h2>
+        <div class="settings-group">
+          <a class="sound-link" href="../profile/"><span>Profile and privacy</span><span class="sound-link-arrow" aria-hidden="true">&rsaquo;</span></a>
+        </div>
+      </section>
       <section class="settings-card" aria-labelledby="set-graphics">
         <h2 class="settings-head" id="set-graphics">Graphics</h2>
         <div class="settings-group" id="graphics-group"></div>

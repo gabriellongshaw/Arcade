@@ -4,7 +4,7 @@ The front page for the games: a static site that lists everything in `games.json
 
 It looks and moves like the games: Product Sans, the same pill buttons, a sky, city skyline and glowing ground line taken from the games' Skyline world that follow the light or dark theme, and a card per game showing a real screenshot of that game. The pages fade in and out, the heading, cards and top bar rise in one after another, the account menu pops open and closes the way it does in the games, and everything is switched off for people who prefer reduced motion.
 
-`/profile/` and `/settings/` are pages for the whole arcade. Accounts, stats, sound, graphics and controls live in each game, so these pages list every game in `games.json` and link to that game's own profile, friends and settings pages.
+`/profile/` and `/settings/` are pages for the whole arcade. `/profile/` is the one place to edit your photo, display name, username, privacy and blocked players, and nothing changes until you press Save. Stats, friends, sound and controls live in each game, so these pages also list every game in `games.json` and link to that game's own pages.
 
 ```
 npm start      # http://localhost:5170/
@@ -54,7 +54,7 @@ Like the games, the launcher does not commit shared files. `npm run build` (run 
 
 ## Signing in
 
-The top bar has a Sign in button, like the games. Once you are signed in it becomes your avatar and first name, and its menu holds **Profile** and **Sign out**, the same menu the games have. Profile is not in the top bar any more; it is hidden from the menu while you are already on the Profile page. It uses the same Firebase project and Google sign-in as every game, so signing in here signs you in to Dash and Flit too, and the other way round. That only works because the launcher and the games are served from the same origin (`www.gabriellongshaw.co.uk`); on `*.vercel.app` the sign-in is separate and Firebase must list that domain as authorised before the button works. The launcher only reads who you are (name and photo) from your Google account. Usernames, friends and stats stay in each game.
+The top bar has a Sign in button, like the games. Once you are signed in it becomes your avatar and first name, and its menu holds **Profile** and **Sign out**, the same menu the games have. Profile is not in the top bar any more; it is hidden from the menu while you are already on the Profile page. It uses the same Firebase project and Google sign-in as every game, so signing in here signs you in to Dash and Flit too, and the other way round. That only works because the launcher and the games are served from the same origin (`www.gabriellongshaw.co.uk`); on `*.vercel.app` the sign-in is separate and Firebase must list that domain as authorised before the button works. The launcher reads and saves your account through the game API of the first game in the platform registry, so a new game's API origin must be added to each page's Content-Security-Policy (`npm test` checks this). Friends and stats stay in each game.
 
 The code is in the platform (`assets/js/site/account.js` and `auth.js`), so a fix there reaches the launcher on its next deploy. `assets/js/components/chrome.js` mounts it on every page, passing the Profile link and the page fade, and the pages' Content-Security-Policy allows Firebase sign-in (`npm test` checks this).
 

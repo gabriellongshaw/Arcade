@@ -54,3 +54,26 @@ export function fadeLinks() {
     navigateTo(url.href);
   });
 }
+let blocks = () => false;
+let allowed = false;
+
+export const isAllowedToLeave = () => allowed;
+
+export function guard(shouldBlock) {
+  blocks = shouldBlock;
+  window.addEventListener('beforeunload', event => {
+    if (!blocks()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+  document.addEventListener(
+    'click',
+    event => {
+      const link = event.target.closest && event.target.closest('a[href]');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || link.target === '_blank' || !blocks()) return;
+      if (window.confirm('Leave without saving your changes?')) allowed = true;
+      else event.preventDefault();
+    },
+    true
+  );
+}

@@ -2,10 +2,10 @@
 <html lang="en" data-game="arcade" data-name="Arcade">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://dash-gamma-cyan.vercel.app https://flit-tau.vercel.app https://snake-delta-drab.vercel.app https://nova-weld-three.vercel.app https://brix-lac.vercel.app https://tower-taupe-chi.vercel.app https://drift-beta-neon.vercel.app https://connectfour-gray.vercel.app https://othello-sandy.vercel.app; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Profile | Arcade</title>
-  <meta name="description" content="Open your profile and friends in any Arcade game.">
+  <meta name="description" content="Edit your Arcade profile and privacy, used in every game.">
   <meta name="theme-color" content="#c4f0da" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1512" media="(prefers-color-scheme: dark)">
   <link rel="manifest" href="../manifest.json">
@@ -23,6 +23,9 @@
   <link rel="stylesheet" href="../assets/css/components/account.css">
   <link rel="stylesheet" href="../assets/css/components/cards.css">
   <link rel="stylesheet" href="../assets/css/components/hub.css">
+  <link rel="stylesheet" href="../assets/css/components/friends.css">
+  <link rel="stylesheet" href="../assets/css/components/player.css">
+  <link rel="stylesheet" href="../assets/css/components/editor.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
   <noscript><style>body{opacity:1}.fallback{display:block!important}</style></noscript>
 </head>
@@ -59,6 +62,8 @@
         <h1>Profile</h1>
         <p id="note"></p>
       </header>
+      <div id="editor" class="friends-stack editor"></div>
+      <p class="note hub-intro" id="intro"></p>
       <ul id="games" class="hub" aria-live="polite"></ul>
       <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
     <svg class="skyline" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
