@@ -38,7 +38,4 @@ export function skeletonHub(count) {
     item.style.setProperty('--i', index);
     return item;
   });
-}ty('--i', index);
-    return item;
-  });
 }
