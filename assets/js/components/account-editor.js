@@ -4,6 +4,8 @@ import { accept, call, callGame, listGames, refresh, subscribe } from '../core/a
 import { levelsFor } from '../core/privacy.js';
 import { isAllowedToLeave, guard } from '../core/transition.js';
 import { button, messageFor, resizePhoto } from './ui.js';
+import { exitRow } from '../core/motion.js';
+import { editorSkeleton, rowSkeleton } from './editor-skeleton.js';
 
 const LABELS = {
   public: 'Public',
@@ -30,7 +32,8 @@ export function mountAccountEditor(host, note) {
   let googlePhoto = null;
   let saving = false;
   let message = '';
-  let blocked = [];
+  let blocked = null;
+  let blockedFailed = false;
   let view = null;
 
   const dirty = () => !!saved && changes(saved, draft).length > 0;
@@ -42,8 +45,13 @@ export function mountAccountEditor(host, note) {
     const { avatar, google, remove, save, discard, status, switches } = view;
     const src = photoOf(draft, googlePhoto);
     const letter = (draft.displayName || draft.username || '?').charAt(0).toUpperCase();
+    const key = src || `letter:${letter}`;
     const next = src ? el('img', { className: 'friend-avatar xl', src, alt: '', referrerPolicy: 'no-referrer' }) : line('span', 'friend-avatar xl letter', letter);
-    avatar.replaceChildren(next);
+    if (avatar.dataset.key !== key) {
+      if (avatar.dataset.key && src) next.classList.add('pop');
+      avatar.dataset.key = key;
+      avatar.replaceChildren(next);
+    }
     google.hidden = !googlePhoto || draft.photoMode === 'google';
     remove.hidden = draft.photoMode === 'none';
     switches.forEach(({ key, row }) => row.setAttribute('aria-checked', String(draft[key])));
@@ -94,26 +102,39 @@ export function mountAccountEditor(host, note) {
     return el('label', { className: 'friend-field' }, line('span', 'friend-label', label), input);
   }
 
+  function showBlocked(animate) {
+    if (!view) return;
+    const next = blockedCard();
+    if (animate) next.classList.add('reveal');
+    view.blocked.replaceWith(next);
+    view.blocked = next;
+  }
+
   function blockedCard() {
     const card = el('div', { className: 'friend-card setting-card' }, line('p', 'setting-heading', 'Blocked players'));
-    if (!blocked.length) card.append(line('p', 'blocked-empty', "You haven't blocked anyone."));
-    for (const person of blocked) {
+    if (blockedFailed) card.append(line('p', 'blocked-empty', 'The list could not be loaded.'));
+    else if (!blocked) card.append(rowSkeleton());
+    else if (!blocked.length) card.append(line('p', 'blocked-empty', "You haven't blocked anyone."));
+    for (const person of blocked || []) {
+      const names = el('div', { className: 'friend-names' }, line('span', 'friend-handle', person.displayName || `@${person.username}`));
+      const row = el('div', { className: 'blocked-row' }, line('span', 'friend-avatar letter', person.username.charAt(0).toUpperCase()), names);
       const unblock = button('Unblock', 'secondary-button small', async () => {
+        const owner = uid;
         unblock.disabled = true;
         try {
           await call('unblock', { uid: person.uid });
+          await exitRow(row);
+          if (owner !== uid || !blocked) return;
           blocked = blocked.filter(other => other.uid !== person.uid);
-          const next = blockedCard();
-          view.blocked.replaceWith(next);
-          view.blocked = next;
+          showBlocked(!blocked.length);
         } catch (e) {
           unblock.disabled = false;
           message = messageFor(e);
           update();
         }
       });
-      const names = el('div', { className: 'friend-names' }, line('span', 'friend-handle', person.displayName || `@${person.username}`));
-      card.append(el('div', { className: 'blocked-row' }, line('span', 'friend-avatar letter', person.username.charAt(0).toUpperCase()), names, unblock));
+      row.append(unblock);
+      card.append(row);
     }
     return card;
   }
@@ -176,6 +197,7 @@ export function mountAccountEditor(host, note) {
     const discard = button('Discard', 'secondary-button small', () => {
       draft = copyOf(saved);
       message = '';
+      host.classList.remove('enter');
       build();
     });
     const status = line('p', 'editor-status', '');
@@ -215,6 +237,7 @@ export function mountAccountEditor(host, note) {
     let failure = '';
     saving = true;
     message = '';
+    host.classList.remove('enter');
     host.inert = true;
     update();
     for (const step of steps) {
@@ -242,17 +265,19 @@ export function mountAccountEditor(host, note) {
     if (owner !== uid) return;
     message = failure || (missed.length ? `Saved, but the leaderboard in ${missed.join(', ')} did not update. Switch it and save again.` : 'Saved.');
     build();
+    if (!failure) view.status.classList.add('done');
   }
 
   async function loadBlocked(owner) {
     try {
       const out = await call('social');
-      if (owner !== uid || !view) return;
+      if (owner !== uid) return;
       blocked = out.blocked || [];
-      const next = blockedCard();
-      view.blocked.replaceWith(next);
-      view.blocked = next;
-    } catch {}
+    } catch {
+      if (owner !== uid) return;
+      blockedFailed = true;
+    }
+    showBlocked(true);
   }
 
   subscribe(state => {
@@ -260,13 +285,16 @@ export function mountAccountEditor(host, note) {
     if (state.status !== 'ready') {
       uid = state.uid;
       saved = draft = view = null;
-      blocked = [];
+      blocked = null;
+      blockedFailed = false;
       message = '';
+      host.classList.remove('enter');
       if (state.status === 'out') {
         note.textContent = 'Sign in to edit your profile and privacy. They are used in every game.';
         host.replaceChildren();
       } else if (state.status === 'loading') {
-        host.replaceChildren(line('p', 'note', 'Loading your profile'));
+        note.textContent = 'Loading your profile';
+        host.replaceChildren(...editorSkeleton());
       } else {
         host.replaceChildren(
           line('p', 'note', 'Your profile could not be loaded.'),
@@ -285,6 +313,7 @@ export function mountAccountEditor(host, note) {
       update();
       return;
     }
+    host.classList.toggle('enter', fresh);
     build();
     if (fresh) loadBlocked(uid);
   });

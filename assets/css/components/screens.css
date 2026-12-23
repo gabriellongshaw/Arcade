@@ -97,3 +97,15 @@ main > :where(header, .games, .hub, .settings-card) {
 body.leaving main > :where(header, .games, .hub, .settings-card) {
   transform: scale(0.985);
 }
+
+.ground .version-tag {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+  animation: fadeIn 0.3s ease backwards;
+}
+
+.version-tag a {
+  color: inherit;
+}

@@ -92,3 +92,45 @@
 .hub-intro {
   margin: 32px 0 14px;
 }
+
+.editor.enter > * {
+  animation: cardIn 0.45s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+
+.editor.enter > :nth-child(1) { animation-delay: 0.02s; }
+.editor.enter > :nth-child(2) { animation-delay: 0.1s; }
+.editor.enter > :nth-child(3) { animation-delay: 0.18s; }
+.editor.enter > :nth-child(4) { animation-delay: 0.26s; }
+
+.editor-avatar .pop {
+  animation: avatarPop 0.35s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+
+.editor-bar.dirty {
+  animation: slideUp 0.3s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+
+.editor-status.done {
+  animation: scoreBump 0.4s ease;
+}
+
+.editor .blocked-row.leaving {
+  overflow: hidden;
+  animation: rowOut 0.26s ease forwards;
+}
+
+.sk {
+  display: block;
+  flex: none;
+  border-radius: 8px;
+  background: var(--secondary-bg);
+  animation: skeletonPulse 1s ease-in-out infinite alternate;
+}
+
+.sk-avatar { align-self: center; width: 88px; height: 88px; border-radius: 50%; }
+.sk-pill { align-self: center; width: 180px; height: 32px; border-radius: 999px; }
+.sk-input { height: 44px; border-radius: 999px; }
+.sk-dot { width: 38px; height: 38px; border-radius: 50%; }
+.sk-line { width: 120px; max-width: 100%; height: 12px; }
+.sk-line.short { width: 190px; height: 9px; margin-top: 6px; }
+.sk-toggle { width: 44px; height: 24px; border-radius: 999px; }

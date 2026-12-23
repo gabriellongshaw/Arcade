@@ -1,7 +1,7 @@
 {
   "id": "arcade",
   "name": "Arcade",
-  "repo": "gabriellongshaw/arcade-launcher",
+  "repo": "gabriellongshaw/Arcade",
   "tagPrefix": "v",
-  "versionFile": null
+  "versionFile": "version.json"
 }

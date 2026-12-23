@@ -75,7 +75,7 @@ The top bar blurs what scrolls under it, like the games, and Settings has the sa
 
 ## Releases
 
-Versions work the same way as in the games and the platform. Every push to `main` runs the **Release** workflow, which reads the conventional commits since the last tag, picks the next version (`feat` is a minor release, `fix` a patch, `!` or `[major]` a major one), then creates the tag and a GitHub release with notes. Commits that are only `chore`, `docs`, `style`, `refactor`, `test` or `ci`, or marked `[skip release]`, do not release. There is no `version.json`: the tag is the version.
+Versions work the same way as in the games and the platform. Every push to `main` runs the **Release** workflow, which reads the conventional commits since the last tag, picks the next version (`feat` is a minor release, `fix` a patch, `!` or `[major]` a major one), then creates the tag and a GitHub release with notes. Commits that are only `chore`, `docs`, `style`, `refactor`, `test` or `ci`, or marked `[skip release]`, do not release. The workflow also writes the number to `version.json` and commits it, and every page shows it in the footer beside the platform version from `platform.lock.json`.
 
 `release.json` holds the name and repository. To release by hand: Actions, Release, Run workflow, mode `release`, optionally choosing the size of the bump.
 

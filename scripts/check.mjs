@@ -37,6 +37,8 @@ for (const file of [
   'assets/js/components/blur-setting.js',
   'assets/js/site/auth.js',
   'assets/js/site/account.js',
+  'platform.lock.json',
+  'version.json',
   'assets/css/components/friends.css',
   'assets/css/components/player.css',
   'assets/js/core/privacy.js',

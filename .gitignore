@@ -6,13 +6,17 @@ node_modules/
 /assets/css/animations.css
 /assets/css/components/account.css
 /assets/css/components/buttons.css
+/assets/css/components/friends.css
+/assets/css/components/player.css
 /assets/css/components/settings.css
 /assets/css/fonts.css
 /assets/fonts/ProductSans-Regular.ttf
 /assets/js/components/blur-setting.js
+/assets/js/components/ui.js
 /assets/js/core/cloud.js
 /assets/js/core/graphics.js
 /assets/js/core/motion.js
+/assets/js/core/privacy.js
 /assets/js/site/account.js
 /assets/js/site/auth.js
 /platform.lock.json
