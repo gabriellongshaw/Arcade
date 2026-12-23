@@ -37,6 +37,7 @@
     <main>
       <nav class="bar" aria-label="Arcade">
         <div class="bar-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <input id="filter" type="search" placeholder="Search games" aria-label="Search games" hidden>
         <div class="bar-right">
           <a class="icon-button" href="settings/" aria-label="Settings">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,7 +55,6 @@
         <h1 id="title">Arcade</h1>
         <p class="tagline" id="tagline">Small games, all in one place.</p>
       </header>
-      <input id="filter" type="search" placeholder="Search games" aria-label="Search games" hidden>
       <ul id="games" class="games" aria-live="polite"></ul>
       <p id="empty" class="note" hidden>No games match.</p>
       <p class="note fallback" hidden>Turn on JavaScript to see the games.</p>
@@ -65,7 +65,7 @@
     </main>
     <footer class="ground">
       <div class="road" aria-hidden="true"></div>
-      <p>Games with accounts share one sign-in, so your username and friends follow you between them.</p>
+      <p>One sign-in works in every game, so your profile and friends go with you.</p>
     </footer>
   </div>
   <script type="module" src="assets/js/pages/home.js"></script>

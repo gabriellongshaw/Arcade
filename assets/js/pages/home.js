@@ -21,6 +21,7 @@ function show() {
     shown += match;
   }
   empty.hidden = shown > 0;
+  if (scrollY > 0 && list.getBoundingClientRect().top < 0) scrollTo(0, 0);
 }
 
 try {

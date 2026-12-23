@@ -1,7 +1,7 @@
 import { el } from '../core/html.js';
 
 const SEMVER = /^\d+\.\d+\.\d+$/;
-const RELEASES = 'https://github.com/gabriellongshaw/Arcade/releases';
+const release = (repo, version) => `https://github.com/gabriellongshaw/${repo}/releases/tag/v${version}`;
 
 async function read(path, pick) {
   try {
@@ -21,6 +21,8 @@ export async function mountVersion(parent) {
     read('../../../platform.lock.json', data => data.platform.version)
   ]);
   if (!arcade) return;
-  const link = el('a', { href: RELEASES, textContent: `Arcade v${arcade}`, target: '_blank', rel: 'noopener' });
-  parent.append(el('p', { className: 'version-tag' }, link, platform ? ` \u00b7 Platform v${platform}` : ''));
+  const link = (repo, name, version) => el('a', { href: release(repo, version), textContent: `${name} v${version}`, target: '_blank', rel: 'noopener' });
+  const line = el('p', { className: 'version-tag' }, link('Arcade', 'Arcade', arcade));
+  if (platform) line.append(' \u00b7 ', link('arcade-platform', 'Platform', platform));
+  parent.append(line);
 }
