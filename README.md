@@ -41,7 +41,9 @@ assets/
 
 ## Menu and guides
 
-The menu button in the top bar opens a pop-up styled like the games' Controls menu, from `assets/js/components/menu.js`: rows for Games, How to play, Profile, Settings, What's new, Source code and the website. Add a row to `SECTIONS` in that file. The background blurs when the Blur setting allows it.
+The menu button in the top bar opens a pop-up styled like the games' Controls menu, listed in `assets/js/components/menu.js` and drawn by the platform's `nav-menu.js`, which the games use too: rows for Games, How to play, Profile, Settings, What's new, Source code and the website. Add a row to `SECTIONS` in that file. The background blurs when the Blur setting allows it.
+
+An open tab checks `version.json` and `platform.lock.json` when it comes back into view, and shows the games' "Update available" toast if either changed (`assets/js/components/update-watch.js`).
 
 `/guides/` lists every game with `"guide": true` in `games.json` and links to the game's own `guide/` page. The guide text lives in each game's repository, so update it there when the rules change.
 
