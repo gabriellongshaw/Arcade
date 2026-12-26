@@ -43,7 +43,10 @@ for (const file of [
   'assets/css/components/friends.css',
   'assets/css/components/player.css',
   'assets/js/core/privacy.js',
-  'assets/js/components/ui.js'
+  'assets/js/components/ui.js',
+  'assets/js/components/nav-menu.js',
+  'assets/css/components/nav-menu.css',
+  'assets/js/components/update-toast.js'
 ]) {
   if (!existsSync(file)) problems.push(`${file} is missing. Run npm run platform to fetch it.`);
 }

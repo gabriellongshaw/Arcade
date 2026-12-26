@@ -1,4 +1,6 @@
 :root {
+  --menu-bg: #ffffff;
+  --menu-overlay: rgba(243, 250, 246, 0.8);
   color-scheme: light dark;
   --bg: #c4f0da;
   --secondary-bg: #e3f4ea;
@@ -39,6 +41,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --menu-bg: #14231c;
+    --menu-overlay: rgba(5, 12, 9, 0.82);
     --bg: #0b1512;
     --secondary-bg: #183226;
     --card-bg: #14201b;
