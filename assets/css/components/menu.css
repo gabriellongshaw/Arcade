@@ -1,0 +1,138 @@
+.menu {
+  --menu-bg: #ffffff;
+  --menu-overlay: rgba(243, 250, 246, 0.8);
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--menu-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--shape-large);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  .menu {
+    --menu-bg: #14231c;
+    --menu-overlay: rgba(5, 12, 9, 0.82);
+  }
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cardIn 0.25s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+
+.menu.closing {
+  pointer-events: none;
+  animation: popOut 0.18s ease both;
+}
+
+.menu::backdrop {
+  background: var(--menu-overlay, rgba(5, 12, 9, 0.6));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease backwards;
+}
+
+.menu.closing::backdrop {
+  animation: fadeOut 0.18s ease both;
+}
+
+.no-blur .menu::backdrop,
+.lite-blur .menu::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.menu-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.menu-head h2 {
+  font-size: 1.3rem;
+}
+
+.menu-head .icon-button {
+  flex: none;
+}
+
+.menu-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 12px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-section h3 {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--meta-text);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--secondary-bg);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.menu-row:hover,
+.menu-row[aria-current="page"] {
+  border-color: var(--accent-fill);
+}
+
+.menu-row:active {
+  transform: scale(0.98);
+}
+
+.menu-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.menu-name small {
+  font-weight: 500;
+  color: var(--meta-text);
+}
+
+.menu-credit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.menu-arrow {
+  flex: none;
+  font-size: 1.2rem;
+  color: var(--meta-text);
+}

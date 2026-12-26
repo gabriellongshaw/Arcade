@@ -17,7 +17,7 @@ npm run build  # what a deploy runs: fetch the platform, then check
 The folders follow the games (`assets/css`, `assets/js/core`, `components` and `pages`), so a file is where you would look for it in Dash or Flit.
 
 ```
-index.html, profile/, settings/   the pages
+index.html, profile/, settings/, guides/   the pages
 games.json                         every game in the arcade
 assets/
   css/
@@ -38,6 +38,12 @@ assets/
     site/                          platform: sign-in and the account menu
   images/                          icon.svg, PWA icons, games/ (icons) and previews/
 ```
+
+## Menu and guides
+
+The menu button in the top bar opens a pop-up styled like the games' Controls menu, from `assets/js/components/menu.js`: rows for Games, How to play, Profile, Settings, What's new, Source code and the website. Add a row to `SECTIONS` in that file. The background blurs when the Blur setting allows it.
+
+`/guides/` lists every game with `"guide": true` in `games.json` and links to the game's own `guide/` page. The guide text lives in each game's repository, so update it there when the rules change.
 
 ## What comes from the platform
 

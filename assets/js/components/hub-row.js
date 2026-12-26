@@ -7,6 +7,10 @@ export const HUBS = {
     note: 'Pick a game to see your stats and friends there.',
     links: [['Profile', 'profile/'], ['Friends', 'friends/']]
   },
+  guides: {
+    note: 'Rules, controls and tips for every game.',
+    links: [['How to play', 'guide/']]
+  },
   settings: {
     note: 'Sound, graphics and controls are kept per game. Pick a game to change them.',
     links: [['Settings', 'settings/']]

@@ -12,6 +12,7 @@ for (const g of data.games) {
   if (g.url && !/^https:\/\//.test(g.url)) problems.push(`${g.id}: url must be https`);
   for (const key of ['accent', 'strong', 'light', 'dark']) if (g[key] && !hex.test(g[key])) problems.push(`${g.id}: ${key} must be #rrggbb`);
   if (g.account !== undefined && typeof g.account !== 'boolean') problems.push(`${g.id}: account must be true or false`);
+  if (g.guide !== undefined && typeof g.guide !== 'boolean') problems.push(`${g.id}: guide must be true or false`);
   if (g.about && !/^https:\/\//.test(g.about)) problems.push(`${g.id}: about must be an https:// link`);
   if (g.preview) {
     for (const mode of ['light', 'dark']) {
@@ -51,7 +52,7 @@ if (existsSync('platform.registry.json')) {
   for (const game of registry.games) {
     if (!seen.has(game.id)) problems.push(`${game.id} is in the platform registry but not in games.json`);
     if (!game.apiUrl) continue;
-    for (const page of ['index.html', 'profile/index.html', 'settings/index.html']) {
+    for (const page of ['index.html', 'profile/index.html', 'settings/index.html', 'guides/index.html']) {
       if (!readFileSync(page, 'utf8').includes(` ${new URL(game.apiUrl).origin}`)) problems.push(`${page}: the Content-Security-Policy does not allow the ${game.id} API`);
     }
   }
@@ -59,7 +60,7 @@ if (existsSync('platform.registry.json')) {
 const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
 for (const icon of manifest.icons) if (!existsSync(icon.src)) problems.push(`manifest.json: ${icon.src} not found`);
 
-for (const page of ['index.html', 'profile/index.html', 'settings/index.html']) {
+for (const page of ['index.html', 'profile/index.html', 'settings/index.html', 'guides/index.html']) {
   const html = readFileSync(page, 'utf8');
   if (!html.includes('id="account"')) problems.push(`${page}: missing the account container`);
   if (!html.includes('class="bar-blur"')) problems.push(`${page}: missing the bar blur layers`);
@@ -82,7 +83,7 @@ function walk(file, from, seen) {
   for (const [, ref] of readFileSync(file, 'utf8').matchAll(/(?:from|import)\s+['"](\.[^'"]+)['"]/g)) walk(join(dirname(file), ref), file, seen);
 }
 const visited = new Set();
-for (const script of ['home', 'profile', 'settings']) walk(`assets/js/pages/${script}.js`, "index", visited);
+for (const script of ['home', 'profile', 'settings', 'guides']) walk(`assets/js/pages/${script}.js`, "index", visited);
 
 console.log(problems.length ? problems.join('\n') : `games.json ok (${data.games.length} games)`);
 process.exit(problems.length ? 1 : 0);

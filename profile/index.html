@@ -26,8 +26,9 @@
   <link rel="stylesheet" href="../assets/css/components/friends.css">
   <link rel="stylesheet" href="../assets/css/components/player.css">
   <link rel="stylesheet" href="../assets/css/components/editor.css">
+  <link rel="stylesheet" href="../assets/css/components/menu.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
-  <noscript><style>body{opacity:1}.fallback{display:block!important}</style></noscript>
+  <noscript><style>#menu-button{display:none}body{opacity:1}.fallback{display:block!important}</style></noscript>
 </head>
 <body data-page="profile">
   <div class="sky" aria-hidden="true">
@@ -47,14 +48,9 @@
         <span class="leave-label">Arcade</span>
       </a>
         <div class="bar-right">
-          <a class="icon-button" href="../settings/" aria-label="Settings">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/>
-            <circle cx="15" cy="6" r="2"/>
-            <circle cx="9" cy="12" r="2"/>
-            <circle cx="17" cy="18" r="2"/>
-          </svg>
-        </a>
+          <button class="icon-button" id="menu-button" type="button" aria-label="Menu" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
           <div class="account pending" id="account"></div>
         </div>
       </nav>
@@ -74,6 +70,7 @@
     <footer class="ground">
       <div class="road" aria-hidden="true"></div>
       <p>One sign-in works in every game, so your profile and friends go with you.</p>
+      <p class="credit">&copy; 2026 <a href="https://www.gabriellongshaw.co.uk" target="_blank" rel="noopener">Gabriel Longshaw</a></p>
     </footer>
   </div>
   <script type="module" src="../assets/js/pages/profile.js"></script>

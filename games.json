@@ -18,6 +18,7 @@
       "strong": "#047857",
       "light": "#f3faf6",
       "about": "https://www.gabriellongshaw.co.uk/project/Dash/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/dash-light.webp",
@@ -39,6 +40,7 @@
       "strong": "#c2410c",
       "light": "#fff6ee",
       "about": "https://www.gabriellongshaw.co.uk/project/Flit/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/flit-light.webp",
@@ -51,6 +53,7 @@
       "tagline": "Drop four in a row.",
       "description": "The classic drop game. Play on one device, online with a room code, or against a bot from easy to impossible.",
       "url": "https://www.gabriellongshaw.co.uk/projects/connectfour/",
+      "guide": true,
       "account": true,
       "about": "https://www.gabriellongshaw.co.uk/project/connectfour/",
       "icon": "assets/images/games/connectfour.svg",
@@ -73,6 +76,7 @@
       "tagline": "Flank, flip, finish with more.",
       "description": "Place discs to flip your opponent's. Play on one device, online with a room code, or against a bot from easy to impossible.",
       "url": "https://www.gabriellongshaw.co.uk/projects/Othello/",
+      "guide": true,
       "account": true,
       "about": "https://www.gabriellongshaw.co.uk/project/Othello/",
       "icon": "assets/images/games/othello.svg",
@@ -104,6 +108,7 @@
       "strong": "#4d7c0f",
       "light": "#f7fee7",
       "about": "https://www.gabriellongshaw.co.uk/project/Snake/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/snake-light.webp",
@@ -125,6 +130,7 @@
       "strong": "#4338ca",
       "light": "#f5f3ff",
       "about": "https://www.gabriellongshaw.co.uk/project/Nova/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/nova-light.webp",
@@ -146,6 +152,7 @@
       "strong": "#be185d",
       "light": "#fff1f7",
       "about": "https://www.gabriellongshaw.co.uk/project/Brix/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/brix-light.webp",
@@ -167,6 +174,7 @@
       "strong": "#0f766e",
       "light": "#f0fdfa",
       "about": "https://www.gabriellongshaw.co.uk/project/Tower/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/tower-light.webp",
@@ -188,6 +196,7 @@
       "strong": "#c2410c",
       "light": "#fff7ed",
       "about": "https://www.gabriellongshaw.co.uk/project/Drift/",
+      "guide": true,
       "account": true,
       "preview": {
         "light": "assets/images/previews/drift-light.webp",

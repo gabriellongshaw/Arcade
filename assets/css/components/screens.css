@@ -82,6 +82,14 @@ body.leaving main > :where(header, .games, .hub, .settings-card) {
   animation: fadeIn 0.3s ease backwards;
 }
 
-.version-tag a {
+.version-tag a,
+.ground .credit a {
   color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ground .credit {
+  margin-top: 8px;
+  font-size: 0.82rem;
 }
