@@ -8,7 +8,7 @@
     "start": "node scripts/serve.mjs",
     "pretest": "node scripts/platform.mjs --if-missing",
     "test": "node scripts/check.mjs",
-    "build": "node scripts/platform.mjs --deploy && node scripts/check.mjs",
+    "build": "node scripts/platform.mjs --deploy && node scripts/check.mjs && node scripts/sw.mjs",
     "platform": "node scripts/platform.mjs",
     "release": "node scripts/platform/release.mjs"
   }

@@ -27,3 +27,4 @@ node_modules/
 /scripts/platform/release-lib.mjs
 /scripts/platform/release.mjs
 # <<< platform files <<<
+sw.js
