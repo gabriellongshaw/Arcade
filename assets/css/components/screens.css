@@ -75,21 +75,31 @@ body.leaving main > :where(header, .games, .hub, .settings-card) {
   transform: scale(0.985);
 }
 
-.ground .version-tag {
+.ground .version-tag,
+.ground .credit {
   margin-top: 8px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+
+.ground .version-tag {
   animation: fadeIn 0.3s ease backwards;
+}
+
+.credit-symbol {
+  font-family: sans-serif;
 }
 
 .version-tag a,
 .ground .credit a {
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
 }
 
-.ground .credit {
-  margin-top: 8px;
-  font-size: 0.82rem;
+.version-tag a:hover,
+.ground .credit a:hover {
+  color: var(--accent-soft);
 }
