@@ -77,7 +77,7 @@ body.leaving main > :where(header, .games, .hub, .settings-card) {
 
 .ground .version-tag {
   margin-top: 8px;
-  font-size: 0.74rem;
+  font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   animation: fadeIn 0.3s ease backwards;
 }
