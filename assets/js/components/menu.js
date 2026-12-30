@@ -10,8 +10,8 @@ const SECTIONS = [
     { id: 'settings', icon: 'settings', label: 'Settings', hint: 'Blur effects and game settings', path: 'settings/' }
   ]],
   ['About', [
-    { icon: 'news', label: 'What\u2019s new', hint: 'Arcade releases', href: 'https://github.com/gabriellongshaw/Arcade/releases' },
-    { icon: 'code', label: 'Source code', hint: 'The Arcade on GitHub', href: 'https://github.com/gabriellongshaw/Arcade' },
+    { icon: 'news', label: 'What\u2019s new', hint: 'Arcade releases', href: 'https://github.com/gabriellongshaw/arcade/releases' },
+    { icon: 'code', label: 'Source code', hint: 'The Arcade on GitHub', href: 'https://github.com/gabriellongshaw/arcade' },
     { icon: 'website', label: 'Gabriel Longshaw', hint: 'Made these games. Visit the website', href: 'https://www.gabriellongshaw.co.uk', name: true }
   ]]
 ];

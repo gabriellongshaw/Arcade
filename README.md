@@ -106,7 +106,7 @@ Either run `node tools/new-game.mjs ... --launcher ../arcade` from the platform 
 
 ```json
 { "id": "orbit", "name": "Orbit", "tagline": "Short line", "description": "One sentence.",
-  "url": "https://www.gabriellongshaw.co.uk/projects/Orbit/",
+  "url": "https://www.gabriellongshaw.co.uk/projects/orbit/",
   "accent": "#7c5cff", "strong": "#5b3fd6", "light": "#f6f3ff", "dark": "#100d1f",
   "icon": "assets/images/games/orbit.svg", "tags": ["puzzle"],
   "preview": { "light": "assets/images/previews/orbit-light.webp", "dark": "assets/images/previews/orbit-dark.webp" } }
@@ -122,4 +122,4 @@ Either run `node tools/new-game.mjs ... --launcher ../arcade` from the platform 
 
 ## Deploying
 
-Any static host, with `npm run build` as the build command and the folder itself as the output. `vercel.json` sets both for Vercel, so a deploy fetches the platform files; without a build step the buttons, font and 404 page are missing from the live site. If the platform repo is private, add a `PLATFORM_TOKEN` environment variable with read access to it. On `www.gabriellongshaw.co.uk` the portfolio proxies `/Arcade/` to this Vercel project (the `/Arcade` rewrites in its `vercel.json`) and the games stay under `/projects/<Name>/`. Keeping the launcher and the games on the same site is what lets a player's sign-in carry across them. Always link to `/Arcade/` with the trailing slash, because the page loads its files with relative paths. Add a deploy hook for it to the platform's `DEPLOY_HOOKS` secret so a platform release redeploys it too.
+Any static host, with `npm run build` as the build command and the folder itself as the output. `vercel.json` sets both for Vercel, so a deploy fetches the platform files; without a build step the buttons, font and 404 page are missing from the live site. If the platform repo is private, add a `PLATFORM_TOKEN` environment variable with read access to it. On `www.gabriellongshaw.co.uk` the portfolio proxies `/arcade/` to this Vercel project (the `/arcade` rewrites in its `vercel.json`) and the games stay under `/projects/<name>/`. Keeping the launcher and the games on the same site is what lets a player's sign-in carry across them. Always link to `/arcade/` with the trailing slash, because the page loads its files with relative paths. Add a deploy hook for it to the platform's `DEPLOY_HOOKS` secret so a platform release redeploys it too.

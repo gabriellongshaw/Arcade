@@ -1,7 +1,7 @@
 {
   "id": "arcade",
   "name": "Arcade",
-  "repo": "gabriellongshaw/Arcade",
+  "repo": "gabriellongshaw/arcade",
   "tagPrefix": "v",
   "versionFile": "version.json"
 }
